@@ -1,0 +1,109 @@
+@startuml classes-entites
+title Couche persistance - modele des entites JPA
+skinparam classAttributeIconSize 0
+hide empty methods
+
+abstract class BaseEntity <<MappedSuperclass>> {
+  - id : Long
+  - dateCreation : LocalDateTime
+  - dateModification : LocalDateTime
+}
+abstract class Personne <<MappedSuperclass>> {
+  - nom : String
+  - prenom : String
+  - email : String {unique}
+  - telephone : String
+  + getNomComplet() : String
+}
+class Etudiant <<Entity>> {
+  - matricule : String {unique}
+  - filiere : String
+  - niveau : String
+}
+class Enseignant <<Entity>> {
+  - grade : String
+  - departement : String
+  - specialite : String
+}
+class Administrateur <<Entity>> {
+  - fonction : String
+}
+class Entreprise <<Entity>> {
+  - raisonSociale : String {unique}
+  - secteurActivite : String
+  - adresse, ville, email, telephone, siteWeb
+}
+class Stage <<Entity>> {
+  - sujet : String
+  - description : String
+  - dateDebut : LocalDate
+  - dateFin : LocalDate
+  - tuteurEntreprise : String
+  - statut : StatutStage
+  + getEncadrant() : Enseignant
+  + getTauxAvancement() : int
+  + toutesEtapesValidees() : boolean
+}
+class EtapeStage <<Entity>> {
+  - titre : String
+  - ordre : Integer {unique par stage}
+  - dateLimite : LocalDate
+  - statut : StatutEtape
+  - dateValidation : LocalDateTime
+  - commentaireValidation : String
+}
+class Avancement <<Entity>> {
+  - description : String
+  - pourcentage : Integer [0..100]
+  - difficultes : String
+  - dateDeclaration : LocalDateTime
+}
+class Livrable <<Entity>> {
+  - titre : String
+  - lien : URL
+  - type : TypeLivrable
+  - dateDepot : LocalDateTime
+}
+class Reunion <<Entity>> {
+  - dateReunion : LocalDateTime
+  - lieu : String
+  - ordreDuJour : String
+  - compteRendu : String
+  - statut : StatutReunion
+}
+class Observation <<Entity>> {
+  - contenu : String
+  - type : TypeObservation
+}
+
+enum StatutStage { EN_ATTENTE\nEN_COURS\nTERMINE\nVALIDE\nANNULE }
+enum StatutEtape { A_FAIRE\nEN_COURS\nSOUMISE\nVALIDEE\nREJETEE }
+enum StatutReunion { PLANIFIEE\nREALISEE\nANNULEE }
+enum TypeObservation { OBSERVATION\nRECOMMANDATION }
+enum TypeLivrable { CAHIER_DES_CHARGES\nRAPPORT\nCODE_SOURCE\nPRESENTATION\nAUTRE }
+
+BaseEntity <|-- Personne
+BaseEntity <|-- Entreprise
+BaseEntity <|-- Stage
+BaseEntity <|-- EtapeStage
+BaseEntity <|-- Avancement
+BaseEntity <|-- Livrable
+BaseEntity <|-- Reunion
+BaseEntity <|-- Observation
+Personne <|-- Etudiant
+Personne <|-- Enseignant
+Personne <|-- Administrateur
+
+Enseignant "0..1 encadrant" <-- "*" Etudiant
+Stage "0..1" --> "1 etudiant" Etudiant
+Stage "*" --> "1" Entreprise
+Stage *-- "*" EtapeStage
+Stage *-- "*" Reunion
+Stage *-- "*" Observation
+Stage *-- "*" Avancement
+Stage *-- "*" Livrable
+Observation "*" --> "1 auteur" Enseignant
+Observation "*" --> "0..1" Reunion
+Avancement "*" --> "0..1" EtapeStage
+Livrable "*" --> "0..1" EtapeStage
+@enduml

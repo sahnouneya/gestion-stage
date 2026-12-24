@@ -1,0 +1,18 @@
+@startuml deploiement
+title Diagramme de deploiement (docker-compose)
+node "Poste client" {
+  artifact "Navigateur\n(pages Thymeleaf + client CSR)" as nav
+}
+node "Hote Docker" {
+  node "conteneur gestion-stages-app\n(eclipse-temurin:21-jre)" {
+    artifact "gestion-stages.jar\nSpring Boot - port 8080" as jar
+  }
+  node "conteneur gestion-stages-db\n(mysql:8.4)" {
+    database "gestion_stages" as db
+  }
+  storage "volume mysql-data" as vol
+}
+nav --> jar : HTTP :8080\n(HTML / JSON)
+jar --> db : JDBC :3306
+db -- vol
+@enduml

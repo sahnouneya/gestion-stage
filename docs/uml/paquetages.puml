@@ -1,0 +1,23 @@
+@startuml paquetages
+title Diagramme de paquetages
+package tn.iit.gestionstages {
+  package "web (Etudiant 1)" as web
+  package "api + dto (Etudiant 2)" as api
+  package service
+  package service.impl
+  package repository
+  package entity
+  package exception
+  package config
+}
+web ..> service
+api ..> service
+service.impl ..|> service
+service.impl ..> repository
+service ..> entity
+repository ..> entity
+service ..> exception
+web ..> exception
+api ..> exception
+config ..> service
+@enduml

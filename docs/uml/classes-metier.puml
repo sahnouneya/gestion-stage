@@ -1,0 +1,62 @@
+@startuml classes-metier
+title Couche metier - services et repositories
+skinparam classAttributeIconSize 0
+hide empty members
+
+package service {
+  interface EtudiantService
+  interface EnseignantService
+  interface EntrepriseService
+  interface StageService
+  interface EtapeStageService
+  interface AvancementService
+  interface LivrableService
+  interface ReunionService
+  interface ObservationService
+  interface StatistiquesService
+  class StageAccessChecker <<Component>> {
+    + verifierEncadrant(stage, enseignantId)
+    + verifierEtudiant(stage, etudiantId)
+    + verifierModifiable(stage)
+  }
+  class StatistiquesStages <<record>>
+}
+package service.impl {
+  class EtudiantServiceImpl
+  class StageServiceImpl
+  class EtapeStageServiceImpl
+  class ReunionServiceImpl
+  class ObservationServiceImpl
+  class "...ServiceImpl" as Autres
+}
+package repository {
+  interface "JpaRepository<T, Long>" as JpaRepository
+  interface EtudiantRepository
+  interface StageRepository
+  interface EtapeStageRepository
+  interface ReunionRepository
+  interface ObservationRepository
+}
+
+EtudiantService <|.. EtudiantServiceImpl
+StageService <|.. StageServiceImpl
+EtapeStageService <|.. EtapeStageServiceImpl
+ReunionService <|.. ReunionServiceImpl
+ObservationService <|.. ObservationServiceImpl
+
+JpaRepository <|-- EtudiantRepository
+JpaRepository <|-- StageRepository
+JpaRepository <|-- EtapeStageRepository
+JpaRepository <|-- ReunionRepository
+JpaRepository <|-- ObservationRepository
+
+EtudiantServiceImpl --> EtudiantRepository
+StageServiceImpl --> StageRepository
+EtapeStageServiceImpl --> EtapeStageRepository
+EtapeStageServiceImpl --> StageAccessChecker
+ReunionServiceImpl --> ReunionRepository
+ReunionServiceImpl --> StageAccessChecker
+ObservationServiceImpl --> ObservationRepository
+ObservationServiceImpl --> StageAccessChecker
+StatistiquesService ..> StatistiquesStages
+@enduml
