@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Mes observations</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" th:href="@{/web.css}">
+    <script th:src="@{/confirm.js}" defer></script>
+</head>
+
+<body>
+<header th:replace="~{fragments :: navbar}"></header>
+
+<div class="container">
+
+    <h2>Mes observations et recommandations</h2>
+
+    <p>
+        Stage :
+        <strong th:text="${stage.sujet}"></strong>
+    </p>
+
+    <div th:each="observation : ${observations}"
+         class="observation">
+
+        <p class="type"
+           th:text="${observation.type.libelle}">
+        </p>
+
+        <p th:text="${observation.contenu}"></p>
+
+        <p class="date">
+            Enseignant :
+            <span th:text="${observation.auteur.nom}"></span>
+            <span th:text="${observation.auteur.prenom}"></span>
+        </p>
+
+    </div>
+
+    <div th:if="${#lists.isEmpty(observations)}"
+         class="empty">
+        Aucune observation ou recommandation pour le moment.
+    </div>
+
+</div>
+
+<footer th:replace="~{fragments :: pied}"></footer>
+</body>
+</html>

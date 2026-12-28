@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Espace enseignant</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" th:href="@{/web.css}">
+    <script th:src="@{/confirm.js}" defer></script>
+</head>
+
+<body>
+<header th:replace="~{fragments :: navbar}"></header>
+
+<div class="container">
+
+    <h1>Bienvenue dans l'espace enseignant</h1>
+
+    <p class="subtitle">
+        Gestion et suivi des étudiants en stage
+    </p>
+
+    <div class="menu">
+
+        <div class="card">
+            <h2>Mes étudiants</h2>
+            <p>Consulter la liste des étudiants qui me sont affectés.</p>
+            <a th:href="@{/enseignant/etudiants}">
+                Accéder
+            </a>
+        </div>
+
+        <div class="card">
+            <h2>Réunions de suivi</h2>
+            <p>Organiser et gérer les réunions avec les étudiants.</p>
+            <a th:href="@{/enseignant/reunions}">
+                Accéder
+            </a>
+        </div>
+
+        <div class="card">
+            <h2>Observations</h2>
+            <p>Ajouter et consulter les observations et recommandations.</p>
+            <a th:href="@{/enseignant/observations}">
+                Accéder
+            </a>
+        </div>
+
+        <div class="card">
+            <h2>Étapes du stage</h2>
+            <p>Consulter et valider les étapes de progression des stages.</p>
+            <a th:href="@{/enseignant/etapes}">
+                Accéder
+            </a>
+        </div>
+
+    </div>
+
+    <a class="retour" th:href="@{/}">
+        ← Retour à la page d'accueil
+    </a>
+
+</div>
+
+<footer th:replace="~{fragments :: pied}"></footer>
+</body>
+</html>

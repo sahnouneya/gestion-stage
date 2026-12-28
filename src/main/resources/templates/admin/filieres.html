@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Filières</title>
+    <link rel="stylesheet" th:href="@{/web.css}">
+    <script th:src="@{/confirm.js}" defer></script>
+</head>
+<body>
+<header th:replace="~{fragments :: navbar}"></header>
+<div class="container">
+    <h1>Gestion des filières</h1>
+    <form method="post" th:action="@{/admin/filieres}">
+        <input type="hidden" name="_csrf" th:value="${csrf}">
+        <input type="text" name="nom" maxlength="80" placeholder="Nouvelle filière" required>
+        <button type="submit">Ajouter</button>
+    </form>
+    <table>
+        <tr><th>Filière</th><th>Actions</th></tr>
+        <tr th:each="f : ${filieres}">
+            <td>
+                <form method="post" th:action="@{/admin/filieres/{id}/modifier(id=${f.id})}">
+                    <input type="hidden" name="_csrf" th:value="${csrf}">
+                    <input type="text" name="nom" th:value="${f.nom}" maxlength="80" required>
+                    <button type="submit">Renommer</button>
+                </form>
+            </td>
+            <td>
+                <form method="post" th:action="@{/admin/filieres/{id}/supprimer(id=${f.id})}">
+                    <input type="hidden" name="_csrf" th:value="${csrf}">
+                    <button type="submit" data-confirm="Supprimer cette filière ?">Supprimer</button>
+                </form>
+            </td>
+        </tr>
+    </table>
+</div>
+<footer th:replace="~{fragments :: pied}"></footer>
+</body>
+</html>

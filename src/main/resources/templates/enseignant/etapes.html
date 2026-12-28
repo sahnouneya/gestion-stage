@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Suivi des étapes des stages</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" th:href="@{/web.css}">
+    <script th:src="@{/confirm.js}" defer></script>
+</head>
+
+<body>
+<header th:replace="~{fragments :: navbar}"></header>
+
+<div class="container">
+
+    <h2>Suivi des étapes des stages</h2>
+
+    <p>
+        <strong>Enseignant ID :</strong>
+        <span th:text="${enseignantId}"></span>
+    </p>
+
+    <table>
+        <thead>
+        <tr>
+            <th>ID Stage</th>
+            <th>Sujet du stage</th>
+            <th>Étudiant</th>
+            <th>Statut du stage</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+
+        <tbody>
+
+        <tr th:each="stage : ${stages}">
+
+            <td th:text="${stage.id}"></td>
+
+            <td th:text="${stage.sujet}"></td>
+
+            <td th:text="${stage.etudiant.nom + ' ' + stage.etudiant.prenom}"></td>
+
+            <td th:text="${stage.statut.libelle}"></td>
+
+            <td>
+                <a class="btn"
+                   th:href="@{/enseignant/etapes/stage/{id}
+                   (id=${stage.id})}">
+                    Consulter les étapes
+                </a>
+            </td>
+
+        </tr>
+
+        <tr th:if="${#lists.isEmpty(stages)}">
+            <td colspan="5" class="empty">
+                Aucun stage encadré pour le moment.
+            </td>
+        </tr>
+
+        </tbody>
+    </table>
+
+</div>
+
+<footer th:replace="~{fragments :: pied}"></footer>
+</body>
+</html>
+

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Gestion des étudiants</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" th:href="@{/web.css}">
+    <script th:src="@{/confirm.js}" defer></script>
+</head>
+
+<body>
+<header th:replace="~{fragments :: navbar}"></header>
+
+<h1>Gestion des étudiants</h1>
+
+<a th:href="@{/admin/dashboard}">Retour au tableau de bord</a>
+
+<!-- Messages -->
+<div th:if="${message}" class="message"
+     th:text="${message}">
+</div>
+
+<div th:if="${error}" class="error"
+     th:text="${error}">
+</div>
+
+<br><br>
+
+<!-- Ajouter un étudiant -->
+<a th:href="@{/admin/etudiants/ajouter}" class="btn add">
+    + Ajouter un étudiant
+</a>
+
+<!-- Recherche -->
+<form th:action="@{/admin/etudiants}" method="get">
+
+    <input type="text"
+           name="motCle"
+           th:value="${motCle}"
+           placeholder="Rechercher par nom ou prénom">
+
+    <button type="submit" class="btn">
+        Rechercher
+    </button>
+
+    <a th:href="@{/admin/etudiants}" class="btn">
+        Réinitialiser
+    </a>
+</form>
+
+<!-- Filtres -->
+<div class="filters">
+
+    <a th:href="@{/admin/etudiants}" class="btn">
+        Tous les étudiants
+    </a>
+
+    <a th:href="@{/admin/etudiants/sans-encadrant}" class="btn">
+        Sans encadrant
+    </a>
+
+    <a th:href="@{/admin/etudiants/sans-stage}" class="btn">
+        Sans stage
+    </a>
+
+</div>
+
+<!-- Tableau des étudiants -->
+<table>
+
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Matricule</th>
+        <th>Nom</th>
+        <th>Prénom</th>
+        <th>Email</th>
+        <th>Téléphone</th>
+        <th>Filière</th>
+        <th>Niveau</th>
+        <th>Encadrant</th>
+        <th>Affectation</th>
+        <th>Actions</th>
+    </tr>
+    </thead>
+
+    <tbody>
+
+    <tr th:each="etudiant : ${etudiants}">
+
+        <td th:text="${etudiant.id}"></td>
+
+        <td th:text="${etudiant.matricule}"></td>
+
+        <td th:text="${etudiant.nom}"></td>
+
+        <td th:text="${etudiant.prenom}"></td>
+
+        <td th:text="${etudiant.email}"></td>
+
+        <td th:text="${etudiant.telephone}"></td>
+
+        <td th:text="${etudiant.filiere}"></td>
+
+        <td th:text="${etudiant.niveau}"></td>
+
+        <!-- Encadrant actuel -->
+        <td>
+            <span th:if="${etudiant.encadrant != null}"
+                  th:text="${etudiant.encadrant.prenom + ' ' + etudiant.encadrant.nom}">
+            </span>
+
+            <span th:if="${etudiant.encadrant == null}">
+                Aucun encadrant
+            </span>
+        </td>
+
+        <!-- Affectation / Retrait -->
+        <td>
+
+            <!-- Affecter un enseignant -->
+            <form th:if="${etudiant.encadrant == null}"
+                  th:action="@{/admin/etudiants/{id}/affecter-encadrant(id=${etudiant.id})}"
+                  method="post">
+<input type="hidden" name="_csrf" th:value="${csrf}">
+
+                <select name="enseignantId" required>
+
+                    <option value="">Choisir un enseignant</option>
+
+                    <option th:each="enseignant : ${enseignants}"
+                            th:value="${enseignant.id}"
+                            th:text="${enseignant.prenom + ' ' + enseignant.nom}">
+                    </option>
+
+                </select>
+
+                <button type="submit" class="btn assign">
+                    Affecter
+                </button>
+
+            </form>
+
+            <!-- Retirer l'encadrant -->
+            <form th:if="${etudiant.encadrant != null}"
+                  th:action="@{/admin/etudiants/{id}/retirer-encadrant(id=${etudiant.id})}"
+                  method="post">
+<input type="hidden" name="_csrf" th:value="${csrf}">
+
+                <button type="submit"
+                        class="btn remove"
+                        data-confirm="Voulez-vous retirer cet encadrant ?">
+
+                    Retirer
+
+                </button>
+
+            </form>
+
+        </td>
+
+        <!-- Actions CRUD -->
+        <td>
+
+            <a th:href="@{/admin/etudiants/modifier/{id}(id=${etudiant.id})}"
+               class="btn edit">
+                Modifier
+            </a>
+
+            <form th:action="@{/admin/etudiants/supprimer/{id}(id=${etudiant.id})}"
+                  method="post">
+<input type="hidden" name="_csrf" th:value="${csrf}">
+
+                <button type="submit"
+                        class="btn delete"
+                        data-confirm="Voulez-vous supprimer cet étudiant ?">
+
+                    Supprimer
+
+                </button>
+
+            </form>
+
+        </td>
+
+    </tr>
+
+    <!-- Aucun résultat -->
+    <tr th:if="${#lists.isEmpty(etudiants)}">
+
+        <td colspan="11">
+            Aucun étudiant trouvé.
+        </td>
+
+    </tr>
+
+    </tbody>
+
+</table>
+
+<footer th:replace="~{fragments :: pied}"></footer>
+</body>
+</html>

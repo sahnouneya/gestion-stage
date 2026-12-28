@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Espace administrateur</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" th:href="@{/web.css}">
+    <script th:src="@{/confirm.js}" defer></script>
+</head>
+
+<body>
+<header th:replace="~{fragments :: navbar}"></header>
+
+<div class="container">
+
+    <h1>Bienvenue dans l'espace administrateur</h1>
+
+    <p>
+        Gestion et suivi des stages
+    </p>
+
+    <div class="menu">
+
+        <div class="card">
+            <h2>Gestion des étudiants</h2>
+            <p>Ajouter, modifier, supprimer et affecter les encadrants.</p>
+            <a th:href="@{/admin/etudiants}">Accéder</a>
+        </div>
+
+        <div class="card">
+            <h2>Gestion des enseignants</h2>
+            <p>Gérer les enseignants et consulter leurs étudiants.</p>
+            <a th:href="@{/admin/enseignants}">Accéder</a>
+        </div>
+
+        <div class="card">
+            <h2>Gestion des entreprises</h2>
+            <p>Ajouter et gérer les entreprises partenaires.</p>
+            <a th:href="@{/admin/entreprises}">Accéder</a>
+        </div>
+
+        <div class="card">
+            <h2>Gestion des stages</h2>
+            <p>Consulter les stages et leurs statuts.</p>
+            <a th:href="@{/admin/stages}">Accéder</a>
+        </div>
+
+        <div class="card">
+            <h2>Statistiques</h2>
+            <p>Consulter les statistiques des stages.</p>
+            <a th:href="@{/admin/statistiques}">Accéder</a>
+        </div>
+
+    </div>
+
+    <a class="retour" th:href="@{/}">
+        Retour à la page d'accueil
+    </a>
+
+</div>
+
+<footer th:replace="~{fragments :: pied}"></footer>
+</body>
+</html>

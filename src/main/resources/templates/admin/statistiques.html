@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Statistiques des stages</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" th:href="@{/web.css}">
+    <script th:src="@{/confirm.js}" defer></script>
+</head>
+
+<body>
+<header th:replace="~{fragments :: navbar}"></header>
+
+<div class="container">
+
+    <h1>Statistiques des stages</h1>
+    <p>Vue générale des stages enregistrés dans la plateforme.</p>
+
+    <div class="cards">
+
+        <div class="card total">
+            <h3>Total des stages</h3>
+            <div class="number" th:text="${totalStages}">0</div>
+        </div>
+
+        <div class="card waiting">
+            <h3>En attente</h3>
+            <div class="number" th:text="${enAttente}">0</div>
+        </div>
+
+        <div class="card progress">
+            <h3>En cours</h3>
+            <div class="number" th:text="${enCours}">0</div>
+        </div>
+
+        <div class="card finished">
+            <h3>Terminés</h3>
+            <div class="number" th:text="${termines}">0</div>
+        </div>
+
+        <div class="card validated">
+            <h3>Validés</h3>
+            <div class="number" th:text="${valides}">0</div>
+        </div>
+
+        <div class="card cancelled">
+            <h3>Annulés</h3>
+            <div class="number" th:text="${annules}">0</div>
+        </div>
+
+    </div>
+
+    <a href="/admin/dashboard">← Retour au tableau de bord</a>
+
+</div>
+
+<footer th:replace="~{fragments :: pied}"></footer>
+</body>
+</html>

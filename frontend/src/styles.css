@@ -1,0 +1,46 @@
+/* Couleurs du logo IIT : bleu marine et or. */
+:root { --bleu: #15438a; --or: #f5bd0c; --fond: #f4f6fa; --carte: #fff; --texte: #1a2438; --doux: #5b6780; --trait: #dce2ee; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fond); color: var(--texte); font: 15px/1.55 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
+app-root { display: flex; flex-direction: column; min-height: 100vh; }
+.navbar { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 8px 24px; background: #fff; border-bottom: 4px solid var(--or); }
+.navbar img { height: 62px; }
+.navbar h1 { margin: 0; font-size: 1.15rem; color: var(--bleu); }
+.compte { margin-left: auto; display: flex; align-items: center; gap: 14px; text-align: right; line-height: 1.3; }
+main { flex: 1; width: 100%; max-width: 1180px; margin: 0 auto; padding: 24px 20px; }
+footer { display: flex; flex-wrap: wrap; gap: 6px 24px; justify-content: space-between; padding: 20px 24px; background: var(--bleu); color: #fff; border-top: 4px solid var(--or); }
+.carte { background: var(--carte); border: 1px solid var(--trait); border-radius: 10px; padding: 20px 22px; margin: 0 0 18px; }
+h2, h3 { margin: 0 0 14px; color: var(--bleu); }
+h2 { font-size: 1.2rem; } h3 { font-size: 1.02rem; }
+main p { margin: 0; padding: 9px 0; border-bottom: 1px solid var(--trait); overflow-wrap: anywhere; }
+main p:empty { display: none; }
+table { display: block; width: 100%; overflow-x: auto; border-collapse: collapse; }
+tbody { display: table; width: 100%; }
+th, td { padding: 10px 8px; text-align: left; border-bottom: 1px solid var(--trait); vertical-align: middle; }
+th { color: var(--doux); font-weight: 600; background: var(--fond); }
+input, select { font: inherit; color: inherit; background: #fff; border: 1px solid var(--trait); border-radius: 6px; padding: 8px 11px; margin: 4px 6px 4px 0; }
+button { font: inherit; font-weight: 600; color: #fff; background: var(--bleu); border: 1px solid var(--bleu); border-radius: 6px; padding: 7px 15px; margin: 4px 6px 4px 0; cursor: pointer; }
+button:hover { filter: brightness(1.15); }
+button.secondaire { background: #fff; color: var(--bleu); }
+button.danger { background: #fff; color: #b42318; border-color: #e6b3ae; }
+:focus-visible { outline: 3px solid var(--or); outline-offset: 2px; }
+.onglets { display: flex; flex-wrap: wrap; margin-bottom: 18px; border-bottom: 1px solid var(--trait); }
+.onglets button { background: none; color: var(--doux); border: 0; border-bottom: 3px solid transparent; border-radius: 0; margin: 0; }
+.onglets button.actif { color: var(--bleu); border-bottom-color: var(--or); }
+.tuiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 18px; }
+.tuiles div { background: #fff; border: 1px solid var(--trait); border-top: 3px solid var(--or); border-radius: 8px; padding: 12px 16px; color: var(--doux); }
+.tuiles b { display: block; font-size: 1.8rem; color: var(--bleu); }
+.grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px 14px; margin-bottom: 10px; }
+.grille input { display: block; width: 100%; }
+.badge { background: #fdf0c2; color: #6b4e00; border-radius: 4px; padding: 2px 8px; font-size: .82rem; font-weight: 600; }
+progress { accent-color: var(--bleu); }
+.accueil { display: grid; grid-template-columns: minmax(280px, 380px) 1fr; gap: 24px; align-items: start; }
+.connexion label { display: block; margin-bottom: 10px; color: var(--doux); }
+.connexion input { display: block; width: 100%; }
+.connexion button { width: 100%; }
+.roles { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+.roles .carte { border-top: 3px solid var(--bleu); margin: 0; }
+ul { margin: 0; padding-left: 18px; } li { margin-bottom: 6px; }
+main p.erreur { color: #b42318; border: 0; }
+.succes { color: #1b6e3c; }
+@media (max-width: 800px) { .accueil { grid-template-columns: 1fr; } .navbar img { height: 46px; } }

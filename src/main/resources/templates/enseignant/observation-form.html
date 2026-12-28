@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Ajouter une observation</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" th:href="@{/web.css}">
+    <script th:src="@{/confirm.js}" defer></script>
+</head>
+
+<body>
+<header th:replace="~{fragments :: navbar}"></header>
+
+<div class="container">
+
+    <h1>Ajouter une observation</h1>
+
+    <div class="info">
+        <p>
+            <strong>Stage :</strong>
+            <span th:text="${stage.sujet}"></span>
+        </p>
+
+        <p>
+            <strong>Étudiant :</strong>
+            <span th:text="${stage.etudiant.nom + ' ' + stage.etudiant.prenom}"></span>
+        </p>
+    </div>
+
+    <form th:action="@{/enseignant/observations/ajouter}"
+          method="post">
+<input type="hidden" name="_csrf" th:value="${csrf}">
+
+        <!-- Identifiants -->
+        <input type="hidden"
+               name="stageId"
+               th:value="${stage.id}">
+
+        <input type="hidden"
+               name="enseignantId"
+               th:value="${enseignantId}">
+
+        <!-- Type -->
+        <label for="type">
+            Type <span class="required">*</span>
+        </label>
+
+        <select id="type"
+                name="type"
+                required>
+
+            <option value="">-- Choisir un type --</option>
+
+            <option th:each="type : ${types}"
+                    th:value="${type}"
+                    th:text="${type.libelle}">
+            </option>
+
+        </select>
+
+        <!-- Contenu -->
+        <label for="contenu">
+            Contenu de l'observation <span class="required">*</span>
+        </label>
+
+        <textarea id="contenu"
+                  name="contenu"
+                  rows="6"
+                  maxlength="2000"
+                  placeholder="Saisir votre observation ou recommandation..."
+                  required></textarea>
+
+        <!-- Réunion facultative -->
+        <label for="reunionId">
+            Associer à une réunion (facultatif)
+        </label>
+
+        <select id="reunionId" name="reunionId">
+
+            <option value="">-- Aucune réunion --</option>
+
+            <option th:each="reunion : ${reunions}"
+                    th:value="${reunion.id}"
+                    th:text="${#temporals.format(reunion.dateReunion, 'dd/MM/yyyy HH:mm')}">
+            </option>
+
+        </select>
+
+        <!-- Boutons -->
+        <button type="submit" class="btn save">
+            Enregistrer l'observation
+        </button>
+
+        <a class="btn back"
+           th:href="@{/enseignant/observations/stage/{id}(id=${stage.id})}">
+            Annuler
+        </a>
+
+    </form>
+
+</div>
+
+<footer th:replace="~{fragments :: pied}"></footer>
+</body>
+</html>

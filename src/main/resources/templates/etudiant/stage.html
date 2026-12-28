@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Mon stage</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" th:href="@{/web.css}">
+    <script th:src="@{/confirm.js}" defer></script>
+</head>
+
+<body>
+<header th:replace="~{fragments :: navbar}"></header>
+
+<div class="container">
+
+    <h2>Informations de mon stage</h2>
+
+    <div class="info">
+
+        <div class="item">
+            <strong>Sujet du stage</strong>
+            <span th:text="${stage.sujet}"></span>
+        </div>
+
+        <div class="item">
+            <strong>Description</strong>
+            <span th:text="${stage.description}"></span>
+        </div>
+
+        <div class="item">
+            <strong>Entreprise</strong>
+            <span th:text="${stage.entreprise.raisonSociale}"></span>
+        </div>
+
+        <div class="item">
+            <strong>Tuteur en entreprise</strong>
+            <span th:text="${stage.tuteurEntreprise}"></span>
+        </div>
+
+        <div class="item">
+            <strong>Date de début</strong>
+            <span th:text="${stage.dateDebut}"></span>
+        </div>
+
+        <div class="item">
+            <strong>Date de fin</strong>
+            <span th:text="${stage.dateFin}"></span>
+        </div>
+
+        <div class="item">
+            <strong>Statut du stage</strong>
+            <span th:text="${stage.statut.libelle}"></span>
+        </div>
+
+    </div>
+
+    <div class="progress-container">
+        <strong>Taux d'avancement</strong>
+
+        <p>
+            <span th:text="${stage.tauxAvancement}"></span> %
+        </p>
+
+        <div class="progress-bar">
+            <div class="progress"
+                 th:style="'width:' + ${stage.tauxAvancement} + '%'">
+            </div>
+        </div>
+    </div>
+
+    <a th:href="@{/etudiant/dashboard}" class="back">
+        Retour au tableau de bord
+    </a>
+
+</div>
+
+<footer th:replace="~{fragments :: pied}"></footer>
+</body>
+</html>

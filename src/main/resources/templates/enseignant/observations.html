@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestion des observations</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" th:href="@{/web.css}">
+    <script th:src="@{/confirm.js}" defer></script>
+</head>
+
+<body>
+<header th:replace="~{fragments :: navbar}"></header>
+
+<div class="container">
+
+    <h1>Gestion des observations</h1>
+
+    <p>
+        Espace enseignant - Identifiant :
+        <strong th:text="${enseignantId}"></strong>
+    </p>
+
+    <h2>Mes stages encadrés</h2>
+
+    <div th:each="stage : ${stages}" class="stage">
+
+        <h3 th:text="${stage.sujet}"></h3>
+
+        <p>
+            Étudiant :
+            <strong th:text="${stage.etudiant.nom + ' ' + stage.etudiant.prenom}"></strong>
+        </p>
+
+        <p>
+            Statut du stage :
+            <strong th:text="${stage.statut.libelle}"></strong>
+        </p>
+
+        <a class="btn"
+           th:href="@{/enseignant/observations/stage/{id}
+           (id=${stage.id})}">
+            Consulter les observations
+        </a>
+
+    </div>
+
+    <p th:if="${#lists.isEmpty(stages)}" class="empty">
+        Aucun stage ne vous est affecté pour le moment.
+    </p>
+
+    <br>
+
+    <a th:href="@{/enseignant/dashboard}">
+        ← Retour au tableau de bord
+    </a>
+
+</div>
+
+<footer th:replace="~{fragments :: pied}"></footer>
+</body>
+</html>

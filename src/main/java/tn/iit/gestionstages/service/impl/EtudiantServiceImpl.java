@@ -24,6 +24,7 @@ public class EtudiantServiceImpl implements EtudiantService {
     private final EtudiantRepository etudiantRepository;
     private final EnseignantRepository enseignantRepository;
     private final StageRepository stageRepository;
+    private final tn.iit.gestionstages.repository.FiliereRepository filiereRepository;
 
     @Override
     public List<Etudiant> findAll() {
@@ -66,6 +67,7 @@ public class EtudiantServiceImpl implements EtudiantService {
         if (etudiantRepository.existsByMatricule(etudiant.getMatricule())) {
             throw new DuplicateResourceException("Le matricule " + etudiant.getMatricule() + " existe deja");
         }
+        verifierFiliere(etudiant.getFiliere());
         etudiant.setId(null);
         etudiant.setEncadrant(resoudreEncadrant(etudiant.getEncadrant()));
         return etudiantRepository.save(etudiant);
@@ -81,6 +83,7 @@ public class EtudiantServiceImpl implements EtudiantService {
         if (etudiantRepository.existsByMatriculeAndIdNot(donnees.getMatricule(), id)) {
             throw new DuplicateResourceException("Le matricule " + donnees.getMatricule() + " existe deja");
         }
+        verifierFiliere(donnees.getFiliere());
         etudiant.setNom(donnees.getNom());
         etudiant.setPrenom(donnees.getPrenom());
         etudiant.setEmail(donnees.getEmail());
@@ -120,6 +123,13 @@ public class EtudiantServiceImpl implements EtudiantService {
         Etudiant etudiant = findById(etudiantId);
         etudiant.setEncadrant(null);
         return etudiant;
+    }
+
+    /** Liste vide (premier démarrage, tests) : pas encore de contrôle. */
+    private void verifierFiliere(String filiere) {
+        if (filiereRepository.count() > 0 && (filiere == null || !filiereRepository.existsByNom(filiere))) {
+            throw new BusinessException("Choisissez une filière dans la liste");
+        }
     }
 
     private Enseignant resoudreEncadrant(Enseignant encadrant) {

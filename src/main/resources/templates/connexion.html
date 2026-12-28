@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Connexion</title>
+    <link rel="stylesheet" th:href="@{/web.css}">
+</head>
+<body>
+<header th:replace="~{fragments :: navbar}"></header>
+<div class="container">
+<form class="card connexion" method="post" th:action="@{/connexion}">
+    <input type="hidden" name="_csrf" th:value="${csrf}">
+    <h1>Connexion</h1>
+    <label>Email <input type="email" name="email" required autocomplete="username"></label>
+    <label>Mot de passe <input type="password" name="motDePasse" required autocomplete="current-password"></label>
+    <button type="submit">Se connecter</button>
+</form>
+</div>
+<footer th:replace="~{fragments :: pied}"></footer>
+</body>
+</html>

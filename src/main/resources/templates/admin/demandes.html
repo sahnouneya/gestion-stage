@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Demandes de stage</title>
+    <link rel="stylesheet" th:href="@{/web.css}">
+</head>
+<body>
+<header th:replace="~{fragments :: navbar}"></header>
+<div class="container">
+    <h1>Demandes de stage</h1>
+    <table>
+        <tr><th>Étudiant</th><th>Organisme</th><th>Sujet</th><th>Période</th><th>Statut</th><th>Décision</th></tr>
+        <tr th:each="d : ${demandes}">
+            <td th:text="${d.etudiant.nomComplet}"></td><td th:text="${d.entreprise.raisonSociale}"></td>
+            <td th:text="${d.sujet}"></td><td th:text="${d.dateDebut + ' au ' + d.dateFin}"></td><td th:text="${d.statut}"></td>
+            <td><th:block th:if="${d.statut.name() == 'EN_ATTENTE'}">
+                <form method="post" th:action="@{/admin/demandes/{id}/approuver(id=${d.id})}">
+                    <input type="hidden" name="_csrf" th:value="${csrf}">
+                    <select name="enseignantId" required><option value="">Encadrant…</option>
+                        <option th:each="p : ${enseignants}" th:value="${p.id}" th:text="${p.nomComplet}"
+                                th:selected="${d.enseignantSouhaite != null and d.enseignantSouhaite.id == p.id}"></option></select>
+                    <button type="submit">Approuver</button>
+                </form>
+                <form method="post" th:action="@{/admin/demandes/{id}/refuser(id=${d.id})}">
+                    <input type="hidden" name="_csrf" th:value="${csrf}">
+                    <input type="text" name="motif" maxlength="255" placeholder="Motif du refus">
+                    <button type="submit">Refuser</button>
+                </form>
+            </th:block></td>
+        </tr>
+    </table>
+</div>
+<footer th:replace="~{fragments :: pied}"></footer>
+</body>
+</html>

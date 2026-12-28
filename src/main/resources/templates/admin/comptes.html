@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mots de passe</title>
+    <link rel="stylesheet" th:href="@{/web.css}">
+</head>
+<body>
+<header th:replace="~{fragments :: navbar}"></header>
+<div class="container">
+<form class="card connexion" method="post" th:action="@{/admin/comptes}">
+    <input type="hidden" name="_csrf" th:value="${csrf}">
+    <h1>Définir un mot de passe</h1>
+    <label>Rôle <select name="role"><option value="ETUDIANT">Étudiant</option><option value="ENSEIGNANT">Enseignant</option></select></label>
+    <label>Identifiant (ID) <input type="number" name="personneId" min="1" required></label>
+    <label>Mot de passe <input type="password" name="motDePasse" minlength="8" maxlength="72" required autocomplete="new-password"></label>
+    <button type="submit">Enregistrer</button>
+</form>
+</div>
+<footer th:replace="~{fragments :: pied}"></footer>
+</body>
+</html>

@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Gestion des étudiants</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" th:href="@{/web.css}">
+    <script th:src="@{/confirm.js}" defer></script>
+</head>
+
+<body>
+<header th:replace="~{fragments :: navbar}"></header>
+
+<div class="container">
+
+    <h2>Informations de l'étudiant</h2>
+
+    <form th:action="${formAction}"
+          th:object="${etudiant}"
+          method="post">
+<input type="hidden" name="_csrf" th:value="${csrf}">
+
+        <label>Nom :</label>
+        <input type="text"
+               th:field="*{nom}"
+               required>
+
+        <label>Prénom :</label>
+        <input type="text"
+               th:field="*{prenom}"
+               required>
+
+        <label>Email :</label>
+        <input type="email"
+               th:field="*{email}"
+               required>
+
+        <label>Téléphone :</label>
+        <input type="text"
+               th:field="*{telephone}">
+
+        <hr>
+
+        <h3>Informations académiques</h3>
+
+        <label>Matricule :</label>
+        <input type="text"
+               th:field="*{matricule}"
+               required>
+
+        <label>Filière :</label>
+        <select th:field="*{filiere}" required>
+            <option value="">Choisir une filière</option>
+            <option th:each="f : ${filieres}" th:value="${f.nom}" th:text="${f.nom}"></option>
+        </select>
+
+        <label>Niveau :</label>
+        <input type="text"
+               th:field="*{niveau}">
+
+        <button type="submit">
+            Enregistrer
+        </button>
+
+        <a th:href="@{/admin/etudiants}"
+           class="cancel">
+            Annuler
+        </a>
+
+    </form>
+
+</div>
+
+<footer th:replace="~{fragments :: pied}"></footer>
+</body>
+</html>

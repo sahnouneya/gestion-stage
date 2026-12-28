@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Formulaire enseignant</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" th:href="@{/web.css}">
+    <script th:src="@{/confirm.js}" defer></script>
+</head>
+
+<body>
+<header th:replace="~{fragments :: navbar}"></header>
+
+<h1>Formulaire enseignant</h1>
+
+<form th:action="${formAction}"
+      th:object="${enseignant}"
+      method="post">
+<input type="hidden" name="_csrf" th:value="${csrf}">
+
+    <label>Nom :</label>
+    <input type="text" th:field="*{nom}" required>
+
+    <label>Prénom :</label>
+    <input type="text" th:field="*{prenom}" required>
+
+    <label>Email :</label>
+    <input type="email" th:field="*{email}" required>
+
+    <label>Téléphone :</label>
+    <input type="text" th:field="*{telephone}">
+
+    <label>Grade :</label>
+    <input type="text" th:field="*{grade}">
+
+    <label>Département :</label>
+    <input type="text" th:field="*{departement}">
+
+    <label>Spécialité :</label>
+    <input type="text" th:field="*{specialite}">
+
+    <button type="submit">Enregistrer</button>
+
+    <a th:href="@{/admin/enseignants}">Annuler</a>
+
+</form>
+
+<footer th:replace="~{fragments :: pied}"></footer>
+</body>
+</html>

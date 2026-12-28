@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestion des stages</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" th:href="@{/web.css}">
+    <script th:src="@{/confirm.js}" defer></script>
+</head>
+
+<body>
+<header th:replace="~{fragments :: navbar}"></header>
+
+<div class="container">
+
+    <h1>Liste des stages</h1>
+
+    <p>Consulter les stages enregistrés dans la plateforme.</p>
+
+    <form class="filter" method="get" action="/admin/stages">
+
+        <label>Filtrer par statut :</label>
+
+        <select name="statut">
+            <option value="">Tous les statuts</option>
+
+            <option th:each="s : ${statuts}"
+                    th:value="${s}"
+                    th:text="${s}"
+                    th:selected="${s == statutSelectionne}">
+            </option>
+        </select>
+
+        <button type="submit">Filtrer</button>
+
+        <a href="/admin/stages">Réinitialiser</a>
+
+    </form>
+
+    <p>
+        Nombre de stages :
+        <strong th:text="${#lists.size(stages)}">0</strong>
+    </p>
+
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Sujet</th>
+            <th>Étudiant</th>
+            <th>Entreprise</th>
+            <th>Encadrant</th>
+            <th>Date début</th>
+            <th>Date fin</th>
+            <th>Statut</th>
+        </tr>
+        </thead>
+
+        <tbody>
+
+        <tr th:each="stage : ${stages}">
+            <td th:text="${stage.id}"></td>
+
+            <td th:text="${stage.sujet}"></td>
+
+            <td th:text="${stage.etudiant.prenom + ' ' + stage.etudiant.nom}"></td>
+
+            <td th:text="${stage.entreprise.raisonSociale}"></td>
+
+            <td th:text="${stage.encadrant != null ?
+                stage.encadrant.prenom + ' ' + stage.encadrant.nom :
+                'Non affecté'}"></td>
+
+            <td th:text="${stage.dateDebut}"></td>
+
+            <td th:text="${stage.dateFin}"></td>
+
+            <td th:text="${stage.statut}"></td>
+        </tr>
+
+        <tr th:if="${#lists.isEmpty(stages)}">
+            <td colspan="8" class="empty">
+                Aucun stage trouvé.
+            </td>
+        </tr>
+
+        </tbody>
+    </table>
+
+    <br>
+
+    <a href="/admin/dashboard">Retour au tableau de bord</a>
+
+</div>
+
+<footer th:replace="~{fragments :: pied}"></footer>
+</body>
+</html>

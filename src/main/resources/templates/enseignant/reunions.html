@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestion des réunions</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" th:href="@{/web.css}">
+    <script th:src="@{/confirm.js}" defer></script>
+</head>
+
+<body>
+<header th:replace="~{fragments :: navbar}"></header>
+
+<div class="container">
+
+    <h1>Gestion des réunions de suivi</h1>
+
+    <p>
+        Espace enseignant - Identifiant :
+        <strong th:text="${enseignantId}"></strong>
+    </p>
+
+    <!-- Messages de confirmation -->
+    <p class="message"
+       th:if="${message}"
+       th:text="${message}">
+    </p>
+
+    <p class="error"
+       th:if="${error}"
+       th:text="${error}">
+    </p>
+
+    <a th:href="@{/enseignant/reunions/ajouter}">
+        + Planifier une réunion
+    </a>
+
+    <div class="summary">
+        <strong>Réunions à venir :</strong>
+        <span th:text="${#lists.size(reunionsAVenir)}">0</span>
+    </div>
+
+    <h2>Liste des réunions</h2>
+
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Stage</th>
+            <th>Date</th>
+            <th>Lieu</th>
+            <th>Ordre du jour</th>
+            <th>Statut</th>
+            <th>Compte rendu</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+
+        <tbody>
+
+        <tr th:each="reunion : ${reunions}">
+
+            <td th:text="${reunion.id}"></td>
+
+            <td th:text="${reunion.stage.sujet}"></td>
+
+            <td th:text="${#temporals.format(reunion.dateReunion, 'dd/MM/yyyy HH:mm')}"></td>
+
+            <td th:text="${reunion.lieu}"></td>
+
+            <td th:text="${reunion.ordreDuJour}"></td>
+
+            <td th:text="${reunion.statut.libelle}"></td>
+
+            <td th:text="${reunion.compteRendu != null ? reunion.compteRendu : '-'}"></td>
+
+            <td>
+
+                <!-- Modifier -->
+                <a th:if="${reunion.statut.name() != 'ANNULEE'}"
+                   class="btn edit"
+                   th:href="@{/enseignant/reunions/modifier/{id}(id=${reunion.id})}">
+                    Modifier
+                </a>
+
+                <!-- Marquer comme réalisée -->
+                <form th:if="${reunion.statut.name() == 'PLANIFIEE'}"
+                      class="action-form"
+                      method="post"
+                      th:action="@{/enseignant/reunions/realiser/{id}(id=${reunion.id})}">
+<input type="hidden" name="_csrf" th:value="${csrf}">
+
+                    <input type="hidden"
+                           name="enseignantId"
+                           th:value="${enseignantId}">
+
+                    <textarea name="compteRendu"
+                              placeholder="Saisir le compte rendu..."
+                              rows="3"
+                              required></textarea>
+
+                    <button class="btn realise"
+                            type="submit"
+                            data-confirm="Confirmer la réalisation de cette réunion ?">
+                        Marquer comme réalisée
+                    </button>
+                </form>
+
+                <!-- Annuler -->
+                <form th:if="${reunion.statut.name() == 'PLANIFIEE'}"
+                      class="action-form"
+                      method="post"
+                      th:action="@{/enseignant/reunions/annuler/{id}(id=${reunion.id})}">
+<input type="hidden" name="_csrf" th:value="${csrf}">
+
+                    <input type="hidden"
+                           name="enseignantId"
+                           th:value="${enseignantId}">
+
+                    <button class="btn cancel"
+                            type="submit"
+                            data-confirm="Annuler cette réunion ?">
+                        Annuler
+                    </button>
+                </form>
+
+                <!-- Supprimer -->
+                <form class="action-form"
+                      method="post"
+                      th:action="@{/enseignant/reunions/supprimer/{id}(id=${reunion.id})}">
+<input type="hidden" name="_csrf" th:value="${csrf}">
+
+                    <input type="hidden"
+                           name="enseignantId"
+                           th:value="${enseignantId}">
+
+                    <button class="btn delete"
+                            type="submit"
+                            data-confirm="Supprimer définitivement cette réunion ?">
+                        Supprimer
+                    </button>
+                </form>
+
+            </td>
+
+        </tr>
+
+        <tr th:if="${#lists.isEmpty(reunions)}">
+            <td colspan="8" class="empty">
+                Aucune réunion enregistrée.
+            </td>
+        </tr>
+
+        </tbody>
+    </table>
+
+    <br>
+
+    <a th:href="@{/enseignant/dashboard}">
+        ← Retour au tableau de bord
+    </a>
+
+</div>
+
+<footer th:replace="~{fragments :: pied}"></footer>
+</body>
+</html>

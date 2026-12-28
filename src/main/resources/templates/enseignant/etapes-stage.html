@@ -1,0 +1,71 @@
+
+<table>
+    <thead>
+    <tr>
+        <th>Ordre</th>
+        <th>Titre</th>
+        <th>Description</th>
+        <th>Date limite</th>
+        <th>Statut</th>
+        <th>Commentaire</th>
+        <th>Actions</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr th:each="etape : ${etapes}">
+        <td th:text="${etape.ordre}"></td>
+        <td th:text="${etape.titre}"></td>
+        <td th:text="${etape.description}"></td>
+        <td th:text="${etape.dateLimite}"></td>
+        <td th:text="${etape.statut.libelle}"></td>
+        <td th:text="${etape.commentaireValidation}"></td>
+
+        <td>
+            <div th:if="${etape.statut.name() == 'SOUMISE'}">
+
+                <form th:action="@{/enseignant/etapes/valider/{id}(id=${etape.id})}"
+                      method="post">
+<input type="hidden" name="_csrf" th:value="${csrf}">
+                    <input type="hidden" name="enseignantId"
+                           th:value="${enseignantId}">
+
+                    <input type="text" name="commentaire"
+                           placeholder="Commentaire (facultatif)">
+
+                    <button type="submit"
+                            data-confirm="Confirmer la validation ?">
+                        Valider
+                    </button>
+                </form>
+
+                <form th:action="@{/enseignant/etapes/rejeter/{id}(id=${etape.id})}"
+                      method="post">
+<input type="hidden" name="_csrf" th:value="${csrf}">
+                    <input type="hidden" name="enseignantId"
+                           th:value="${enseignantId}">
+
+                    <input type="text" name="commentaire"
+                           placeholder="Motif du rejet">
+
+                    <button type="submit"
+                            data-confirm="Confirmer le rejet ?">
+                        Rejeter
+                    </button>
+                </form>
+
+            </div>
+
+            <span th:if="${etape.statut.name() != 'SOUMISE'}">
+                Aucune action disponible
+            </span>
+        </td>
+    </tr>
+
+    <tr th:if="${#lists.isEmpty(etapes)}">
+        <td colspan="7" class="empty">
+            Aucune étape n'est encore définie pour ce stage.
+        </td>
+    </tr>
+    </tbody>
+</table>

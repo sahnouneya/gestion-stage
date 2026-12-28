@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Modifier une observation</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" th:href="@{/web.css}">
+    <script th:src="@{/confirm.js}" defer></script>
+</head>
+
+<body>
+<header th:replace="~{fragments :: navbar}"></header>
+
+<div class="container">
+
+    <h2>Modifier l'observation</h2>
+
+    <form th:action="@{/enseignant/observations/modifier/{id}(id=${observation.id})}"
+          method="post">
+<input type="hidden" name="_csrf" th:value="${csrf}">
+
+        <input type="hidden"
+               name="enseignantId"
+               th:value="${enseignantId}">
+
+        <label>Type :</label>
+        <select name="type" required>
+            <option th:each="type : ${types}"
+                    th:value="${type}"
+                    th:text="${type.libelle}"
+                    th:selected="${type == observation.type}">
+            </option>
+        </select>
+
+        <label>Contenu :</label>
+        <textarea name="contenu"
+                  maxlength="2000"
+                  required
+                  th:text="${observation.contenu}"></textarea>
+
+        <br>
+
+        <button type="submit">Enregistrer les modifications</button>
+
+        <a class="back"
+           th:href="@{/enseignant/observations/stage/{id}
+           (id=${observation.stage.id})}">
+            Retour
+        </a>
+
+    </form>
+
+</div>
+
+<footer th:replace="~{fragments :: pied}"></footer>
+</body>
+</html>
+

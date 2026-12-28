@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Mes étudiants</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" th:href="@{/web.css}">
+    <script th:src="@{/confirm.js}" defer></script>
+</head>
+
+<body>
+<header th:replace="~{fragments :: navbar}"></header>
+
+<div class="container">
+
+    <h2>Mes étudiants affectés</h2>
+
+    <p>
+        Voici la liste des étudiants dont vous êtes l'encadrant.
+    </p>
+
+    <table>
+        <thead>
+        <tr>
+            <th>Nom</th>
+            <th>Prénom</th>
+            <th>Email</th>
+            <th>Téléphone</th>
+            <th>Sujet du stage</th>
+            <th>Statut du stage</th>
+        </tr>
+        </thead>
+
+        <tbody>
+
+        <tr th:each="stage : ${stages}">
+            <td th:text="${stage.etudiant.nom}"></td>
+            <td th:text="${stage.etudiant.prenom}"></td>
+            <td th:text="${stage.etudiant.email}"></td>
+            <td th:text="${stage.etudiant.telephone}"></td>
+            <td th:text="${stage.sujet}"></td>
+            <td>
+                <span class="badge"
+                      th:text="${stage.statut.libelle}">
+                </span>
+            </td>
+        </tr>
+
+        <tr th:if="${#lists.isEmpty(stages)}">
+            <td colspan="6" class="empty">
+                Aucun étudiant ne vous est actuellement affecté.
+            </td>
+        </tr>
+
+        </tbody>
+    </table>
+
+</div>
+
+<footer th:replace="~{fragments :: pied}"></footer>
+</body>
+</html>

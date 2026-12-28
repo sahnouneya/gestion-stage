@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ma demande de stage</title>
+    <link rel="stylesheet" th:href="@{/web.css}">
+</head>
+<body>
+<header th:replace="~{fragments :: navbar}"></header>
+<div class="container">
+    <h1>Ma demande de stage</h1>
+    <p th:if="${aUnStage}">Votre stage est enregistré. <a th:href="@{/etudiant/stage}">Voir mon stage</a></p>
+    <form class="card" th:unless="${aUnStage}" method="post" th:action="@{/etudiant/demande}">
+        <input type="hidden" name="_csrf" th:value="${csrf}">
+        <label>Organisme <select name="entrepriseId" required><option value="">Choisir…</option>
+            <option th:each="e : ${entreprises}" th:value="${e.id}" th:text="${e.raisonSociale}"></option></select></label>
+        <label>Sujet <input type="text" name="sujet" maxlength="200" required></label>
+        <label>Description <textarea name="description" maxlength="2000"></textarea></label>
+        <label>Début <input type="date" name="dateDebut" required></label>
+        <label>Fin <input type="date" name="dateFin" required></label>
+        <label>Tuteur <input type="text" name="tuteurEntreprise" maxlength="120"></label>
+        <label>Encadrant souhaité <select name="enseignantId"><option value="">Sans préférence</option>
+            <option th:each="p : ${enseignants}" th:value="${p.id}" th:text="${p.nomComplet}"></option></select></label>
+        <button type="submit">Envoyer la demande</button>
+    </form>
+    <table>
+        <tr><th>Sujet</th><th>Organisme</th><th>Période</th><th>Statut</th><th>Motif</th></tr>
+        <tr th:each="d : ${demandes}">
+            <td th:text="${d.sujet}"></td><td th:text="${d.entreprise.raisonSociale}"></td>
+            <td th:text="${d.dateDebut + ' au ' + d.dateFin}"></td><td th:text="${d.statut}"></td><td th:text="${d.motifRefus}"></td>
+        </tr>
+    </table>
+</div>
+<footer th:replace="~{fragments :: pied}"></footer>
+</body>
+</html>

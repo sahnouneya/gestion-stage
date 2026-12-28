@@ -1,0 +1,5 @@
+### Connexion (les cookies Secure fonctionnent mieux depuis le navigateur)
+POST http://localhost:8087/auth/login
+Content-Type: application/json
+
+{ "email": "admin@iit.tn", "motDePasse": "password123" }

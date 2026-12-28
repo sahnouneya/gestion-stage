@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Mes livrables</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" th:href="@{/web.css}">
+    <script th:src="@{/confirm.js}" defer></script>
+</head>
+<body>
+<header th:replace="~{fragments :: navbar}"></header>
+
+<div class="container">
+
+    <h2>Déposer un livrable</h2>
+
+    <p>
+        Stage :
+        <strong th:text="${stage.sujet}"></strong>
+    </p>
+
+    <form th:action="@{/etudiant/livrables}"
+          method="post">
+<input type="hidden" name="_csrf" th:value="${csrf}">
+
+        <input type="hidden"
+               name="etudiantId"
+               th:value="${etudiantId}">
+
+        <label>Titre du livrable</label>
+        <input type="text"
+               name="titre"
+               maxlength="150"
+               required>
+
+        <label>Description</label>
+        <textarea name="description"
+                  maxlength="1000"
+                  rows="3"></textarea>
+
+        <label>Type de livrable</label>
+        <select name="type" required>
+            <option th:each="type : ${typesLivrables}"
+                    th:value="${type}"
+                    th:text="${type.libelle}">
+            </option>
+        </select>
+
+        <label>Lien du livrable (Google Drive, GitHub...)</label>
+        <input type="url"
+               name="lien"
+               maxlength="500"
+               placeholder="https://..."
+               required>
+
+        <label>Étape concernée (facultatif)</label>
+        <select name="etapeId">
+            <option value="">Aucune étape précise</option>
+            <option th:each="etape : ${stage.etapes}"
+                    th:value="${etape.id}"
+                    th:text="${etape.titre}">
+            </option>
+        </select>
+
+        <button type="submit">Déposer le livrable</button>
+    </form>
+
+    <hr>
+
+    <h2>Historique de mes livrables</h2>
+
+    <table>
+        <thead>
+        <tr>
+            <th>Titre</th>
+            <th>Type</th>
+            <th>Description</th>
+            <th>Lien</th>
+            <th>Date de dépôt</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr th:each="livrable : ${livrables}">
+            <td th:text="${livrable.titre}"></td>
+            <td th:text="${livrable.type.libelle}"></td>
+            <td th:text="${livrable.description}"></td>
+            <td>
+                <a th:href="${livrable.lien}"
+                   target="_blank">Consulter</a>
+            </td>
+            <td th:text="${livrable.dateDepot}"></td>
+        </tr>
+
+        <tr th:if="${#lists.isEmpty(livrables)}">
+            <td colspan="5">
+                Aucun livrable déposé pour le moment.
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+</div>
+
+<footer th:replace="~{fragments :: pied}"></footer>
+</body>
+</html>

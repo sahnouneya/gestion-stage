@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Observations du stage</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" th:href="@{/web.css}">
+    <script th:src="@{/confirm.js}" defer></script>
+</head>
+
+<body>
+<header th:replace="~{fragments :: navbar}"></header>
+
+<div class="container">
+
+    <h2>Observations et recommandations</h2>
+
+    <!-- Informations du stage -->
+    <div class="info">
+
+        <p>
+            <strong>Stage :</strong>
+            <span th:text="${stage.sujet}"></span>
+        </p>
+
+        <p>
+            <strong>Étudiant :</strong>
+            <span th:text="${stage.etudiant.nom + ' ' + stage.etudiant.prenom}"></span>
+        </p>
+
+        <p>
+            <strong>Enseignant ID :</strong>
+            <span th:text="${enseignantId}"></span>
+        </p>
+
+    </div>
+
+    <!-- Message de succès -->
+    <div th:if="${message}"
+         class="message"
+         th:text="${message}">
+    </div>
+
+    <!-- Message d'erreur -->
+    <div th:if="${error}"
+         class="error"
+         th:text="${error}">
+    </div>
+
+    <!-- Bouton Ajouter -->
+    <a class="btn btn-add"
+       th:href="@{/enseignant/observations/ajouter
+       (stageId=${stage.id})}">
+        + Ajouter une observation
+    </a>
+
+    <!-- Tableau des observations -->
+    <table>
+
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Type</th>
+            <th>Contenu</th>
+            <th>Date de création</th>
+            <th>Réunion associée</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+
+        <tbody>
+
+        <tr th:each="observation : ${observations}">
+
+            <!-- ID -->
+            <td th:text="${observation.id}"></td>
+
+            <!-- Type -->
+            <td th:text="${observation.type.libelle}"></td>
+
+            <!-- Contenu -->
+            <td th:text="${observation.contenu}"></td>
+
+            <!-- Date de création -->
+            <td>
+                <span th:if="${observation.dateCreation != null}"
+                      th:text="${#temporals.format(observation.dateCreation, 'dd/MM/yyyy HH:mm')}">
+                </span>
+
+                <span th:if="${observation.dateCreation == null}">
+                    -
+                </span>
+            </td>
+
+            <!-- Réunion associée -->
+            <td>
+                <span th:if="${observation.reunion != null}"
+                      th:text="${#temporals.format(observation.reunion.dateReunion, 'dd/MM/yyyy HH:mm')}">
+                </span>
+
+                <span th:if="${observation.reunion == null}">
+                    Aucune réunion
+                </span>
+            </td>
+
+            <!-- Actions -->
+            <td>
+                <div class="actions">
+
+                    <!-- Modifier -->
+                    <a class="btn btn-edit"
+                       th:href="@{/enseignant/observations/modifier/{id}
+                       (id=${observation.id})}">
+                        Modifier
+                    </a>
+
+                    <!-- Supprimer -->
+                    <form th:action="@{/enseignant/observations/supprimer/{id}
+                          (id=${observation.id})}"
+                          method="post"
+                          onsubmit="return confirm('Voulez-vous vraiment supprimer cette observation ?');">
+<input type="hidden" name="_csrf" th:value="${csrf}">
+
+                        <input type="hidden"
+                               name="enseignantId"
+                               th:value="${enseignantId}">
+
+                        <button type="submit" class="btn btn-delete">
+                            Supprimer
+                        </button>
+
+                    </form>
+
+                </div>
+            </td>
+
+        </tr>
+
+        <!-- Aucun résultat -->
+        <tr th:if="${#lists.isEmpty(observations)}">
+            <td colspan="6" class="empty">
+                Aucune observation ou recommandation pour ce stage.
+            </td>
+        </tr>
+
+        </tbody>
+
+    </table>
+
+    <!-- Retour -->
+    <a class="btn btn-back"
+       th:href="@{/enseignant/observations}">
+        Retour aux stages
+    </a>
+
+</div>
+
+<footer th:replace="~{fragments :: pied}"></footer>
+</body>
+</html>
+

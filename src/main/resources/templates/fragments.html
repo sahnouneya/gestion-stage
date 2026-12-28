@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<header th:fragment="navbar" class="navbar">
+    <img th:src="@{/logo-iit.png}" alt="IIT, Institut International de Technologie">
+    <nav th:if="${role != null}">
+        <th:block th:if="${role == 'ADMIN'}">
+            <a th:href="@{/admin/dashboard}">Tableau de bord</a>
+            <a th:href="@{/admin/etudiants}">Étudiants</a>
+            <a th:href="@{/admin/enseignants}">Enseignants</a>
+            <a th:href="@{/admin/filieres}">Filières</a>
+            <a th:href="@{/admin/entreprises}">Entreprises</a>
+            <a th:href="@{/admin/demandes}">Demandes</a>
+            <a th:href="@{/admin/stages}">Stages</a>
+            <a th:href="@{/admin/affecter-stage}">Affecter un stage</a>
+            <a th:href="@{/admin/statistiques}">Statistiques</a>
+            <a th:href="@{/admin/comptes}">Mots de passe</a>
+        </th:block>
+        <th:block th:if="${role == 'ENSEIGNANT'}">
+            <a th:href="@{/enseignant/dashboard}">Accueil</a>
+            <a th:href="@{/enseignant/etudiants}">Étudiants</a>
+            <a th:href="@{/enseignant/reunions}">Réunions</a>
+            <a th:href="@{/enseignant/observations}">Observations</a>
+            <a th:href="@{/enseignant/etapes}">Étapes</a>
+        </th:block>
+        <th:block th:if="${role == 'ETUDIANT'}">
+            <a th:href="@{/etudiant/demande}">Demande de stage</a>
+            <a th:href="@{/etudiant/stage}">Mon stage</a>
+            <a th:href="@{/etudiant/avancement}">Avancement</a>
+            <a th:href="@{/etudiant/livrables}">Livrables</a>
+            <a th:href="@{/etudiant/observations}">Observations</a>
+        </th:block>
+        <form method="post" th:action="@{/deconnexion}">
+            <input type="hidden" name="_csrf" th:value="${csrf}">
+            <button type="submit">Se déconnecter</button>
+        </form>
+    </nav>
+    <p class="alerte" th:if="${erreur}" th:text="${erreur}" role="alert"></p>
+    <p class="succes" th:if="${succes}" th:text="${succes}"></p>
+</header>
+<footer th:fragment="pied">
+    <b>IIT, Institut International de Technologie</b>
+    <span>Gestion des stages et du suivi des étudiants, 2026/2027</span>
+</footer>
+</body>
+</html>

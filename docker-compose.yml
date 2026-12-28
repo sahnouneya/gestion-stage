@@ -29,6 +29,9 @@ services:
         condition: service_healthy
     environment:
       SPRING_PROFILES_ACTIVE: docker
+      SERVER_PORT: 8080
+      JWT_SECRET: ${JWT_SECRET:?definir JWT_SECRET dans le fichier .env}
+      CSRF_SECRET: ${CSRF_SECRET:?definir CSRF_SECRET dans .env}
       DB_HOST: mysql
       DB_PORT: 3306
       DB_NAME: ${DB_NAME:-gestion_stages}
