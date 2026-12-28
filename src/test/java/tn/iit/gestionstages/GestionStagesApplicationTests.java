@@ -7,8 +7,8 @@ import tn.iit.gestionstages.service.StatistiquesService;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-/** Demarre le contexte avec le profil par defaut : verifie aussi le jeu de donnees de demonstration. */
-@SpringBootTest
+/** Demarre le contexte avec le profil par defaut et le seed active : verifie le jeu de donnees de demonstration. */
+@SpringBootTest(properties = "app.seed.enabled=true")
 class GestionStagesApplicationTests {
 
     @Autowired

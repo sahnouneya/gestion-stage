@@ -13,11 +13,12 @@ import { Etudiant } from './app/etudiant';
   imports: [RouterOutlet],
   template: `
     <header class="navbar">
-      <img src="logo-iit.png" alt="IIT, Institut International de Technologie">
-      <h1>Gestion des stages</h1>
+      @if (auth.session()) { <i class="sceau" aria-hidden="true"><svg class="ico"><use href="icones.svg#etudiant" /></svg></i> }
+      @else { <img src="logo-iit.png" alt="IIT, Institut International de Technologie"> }
+      <h1><small>IIT · Université Nord Américaine Privée</small>Gestion des stages</h1>
       @if (auth.session(); as s) {
-        <div class="compte"><span><b>{{ s.nom }}</b><br>{{ roles[s.role] }}</span>
-          <button class="secondaire" (click)="auth.fermer()">Se déconnecter</button></div>
+        <div class="compte"><i class="avatar" aria-hidden="true">{{ initiales(s.nom) }}</i><span><b>{{ s.nom }}</b><br>{{ roles[s.role] }}</span>
+          <button class="secondaire" (click)="auth.fermer()"><svg class="ico"><use href="icones.svg#sortie" /></svg> Se déconnecter</button></div>
       }
     </header>
     <main>
@@ -31,6 +32,7 @@ import { Etudiant } from './app/etudiant';
 })
 class App {
   api = inject(Api); auth = inject(Auth);
+  initiales(nom: string) { return nom.split(' ').filter(Boolean).slice(0, 2).map(m => m[0].toUpperCase()).join(''); }
   roles = { ADMIN: 'Administrateur pédagogique', ENSEIGNANT: 'Enseignant encadrant', ETUDIANT: 'Étudiant stagiaire' };
 }
 

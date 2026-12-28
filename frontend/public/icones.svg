@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <symbol id="etudiant" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11.500V16c3 3 9 3 12 0v-4.500M22 9v6"/></symbol>
+  <symbol id="personne" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.500-6 8-6s8 2 8 6"/></symbol>
+  <symbol id="entreprise" viewBox="0 0 24 24"><path d="M3 21V4h10v17M13 9h8v12M2 21h20M7 8h2M7 12h2M7 16h2M17 13h1M17 17h1"/></symbol>
+  <symbol id="stage" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3"/></symbol>
+  <symbol id="sans-encadrant" viewBox="0 0 24 24"><path d="M9 5a4 4 0 0 1 6 5M4 21c0-4 3.500-6 8-6 2 0 4 .5 5.500 1.500M3 3l18 18"/></symbol>
+  <symbol id="alerte" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 7v6M12 17h.01"/></symbol>
+  <symbol id="horloge" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="oeil" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="loupe" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-5-5"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="tendance" viewBox="0 0 24 24"><path d="m3 17 6-6 4 4 8-8M15 7h6v6"/></symbol>
+  <symbol id="sortie" viewBox="0 0 24 24"><path d="M9 4H4v16h5M10 12h11M17 8l4 4-4 4"/></symbol>
+</svg>

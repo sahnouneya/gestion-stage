@@ -3,18 +3,20 @@ import { FormsModule } from '@angular/forms';
 import { Api } from './api';
 import { DemandesAdmin } from './demande';
 import { Champ, Crud } from './crud';
+import { TableauBord } from './tableau-bord';
 
 const champs = (liste: string): Champ[] => liste.split(',').map(x => {
-  const [cle, libelle] = x.split(':');
-  return { cle, libelle };
+  const [cle, libelle, exemple] = x.split(':');
+  return { cle, libelle, exemple };
 });
-const PERSONNE = 'nom:Nom,prenom:Prénom,email:Email,telephone:Téléphone,';
+const PERSONNE = 'nom:Nom:Ex. Ben Ali,prenom:Prénom:Ex. Amine,email:Email:prenom.nom@iit.tn,telephone:Téléphone:+216 … … …,';
 
 @Component({
-  imports: [Crud, FormsModule, DemandesAdmin],
+  imports: [Crud, FormsModule, DemandesAdmin, TableauBord],
   template: `
     <div class="onglets">
-      @for (o of onglets; track o) { <button [class.actif]="o === onglet" (click)="choisir(o)">{{ o }}</button> }
+      @for (o of onglets; track o) { <button [class.actif]="o === onglet" (click)="choisir(o)">{{ o }}
+        @if (o === 'Affectations' && stats.etudiantsSansEncadrant) { <span class="compteur">{{ stats.etudiantsSansEncadrant }}</span> }</button> }
     </div>
     @switch (onglet) {
       @case ('Étudiants') { <app-crud titre="Étudiants" url="/etudiants" role="ETUDIANT" [champs]="etudiant" /> }
@@ -22,16 +24,21 @@ const PERSONNE = 'nom:Nom,prenom:Prénom,email:Email,telephone:Téléphone,';
       @case ('Filières') { <app-crud titre="Filières" url="/filieres" [champs]="filiere" /> }
       @case ('Entreprises') { <app-crud titre="Entreprises d’accueil" url="/entreprises" [champs]="entreprise" /> }
       @case ('Affectations') {
-        <section class="carte"><h2>Affecter un enseignant à un étudiant</h2>
+        <section class="carte liste">
+          <div class="titre"><div><h2>Affecter un enseignant à un étudiant</h2><span>{{ bilan }}</span></div></div>
           <table>
-            <tr><th>Étudiant</th><th>Encadrant actuel</th><th>Nouvel encadrant</th></tr>
+            <thead><tr><th>Étudiant</th><th>Matricule</th><th>Encadrant actuel</th><th>Nouvel encadrant</th><th class="fin">Action</th></tr></thead>
+            <tbody>
             @for (e of etudiants; track e.id) {
-              <tr><td>{{ e.prenom }} {{ e.nom }}</td><td>{{ e.encadrantNom ?? 'Aucun' }}</td>
-                <td><select #s (change)="affecter(e.id, s.value)">
+              <tr [class.a-traiter]="!e.encadrantId"><td><b>{{ e.prenom }} {{ e.nom }}</b></td><td class="code">{{ e.matricule }}</td>
+                <td>@if (e.encadrantId) { {{ e.encadrantNom }} } @else { <span class="badge">Aucun</span> }</td>
+                <td><select [ngModel]="choix[e.id] ?? ''" (ngModelChange)="choix[e.id] = $event" [attr.aria-label]="'Nouvel encadrant de ' + e.prenom + ' ' + e.nom">
                   <option value="">Choisir…</option>
                   @for (p of enseignants; track p.id) { <option [value]="p.id">{{ p.prenom }} {{ p.nom }}</option> }
-                </select></td></tr>
+                </select></td>
+                <td class="fin"><button [class.secondaire]="e.encadrantId" [disabled]="!choix[e.id]" (click)="affecter(e.id)">{{ e.encadrantId ? 'Enregistrer' : 'Affecter' }}</button></td></tr>
             }
+            </tbody>
           </table>
         </section>
       }
@@ -53,26 +60,9 @@ const PERSONNE = 'nom:Nom,prenom:Prénom,email:Email,telephone:Téléphone,';
           <p class="succes">{{ message }}</p>
         </section>
       }
-      @case ('Demandes') { <app-demandes-admin /> }
+      @case ('Demandes') { <app-demandes-admin (traitee)="chargerStats()" /> }
       @default {
-        <div class="tuiles">
-          <div><b>{{ stats.nombreEtudiants }}</b>Étudiants</div>
-          <div><b>{{ stats.nombreEnseignants }}</b>Enseignants</div>
-          <div><b>{{ stats.nombreEntreprises }}</b>Entreprises</div>
-          <div><b>{{ stats.nombreStages }}</b>Stages</div>
-          <div><b>{{ stats.etudiantsSansEncadrant }}</b>Sans encadrant</div>
-          <div><b>{{ stats.etudiantsSansStage }}</b>Sans stage</div>
-        </div>
-        <section class="carte"><h2>Stages</h2>
-          <table>
-            <tr><th>Étudiant</th><th>Sujet</th><th>Entreprise</th><th>Encadrant</th><th>Statut</th><th>Étapes validées</th><th>Avancement déclaré</th></tr>
-            @for (s of stages; track s.id) {
-              <tr><td>{{ s.etudiantNom }}</td><td>{{ s.sujet }}</td><td>{{ s.entrepriseNom }}</td><td>{{ s.encadrantNom }}</td>
-                <td><span class="badge">{{ s.statut }}</span></td><td><progress max="100" [value]="s.tauxAvancement"></progress> {{ s.tauxAvancement }} %</td>
-                <td>{{ declare[s.id] === undefined ? 'Aucune déclaration' : declare[s.id] + ' %' }}</td></tr>
-            }
-          </table>
-        </section>
+        <app-tableau-bord [stats]="stats" (aller)="choisir($event)" />
       }
     }`
 })
@@ -80,8 +70,8 @@ export class Admin {
   private api = inject(Api);
   onglets = ['Tableau de bord', 'Étudiants', 'Enseignants', 'Filières', 'Entreprises', 'Affectations', 'Nouveau stage', 'Demandes'];
   onglet = this.onglets[0];
-  stats: any = {}; declare: Record<number, number> = {}; stages: any[] = []; etudiants: any[] = []; enseignants: any[] = [];
-  etudiant = champs(PERSONNE + 'matricule:Matricule,filiere:Filière,niveau:Niveau');
+  stats: any = {}; etudiants: any[] = []; enseignants: any[] = [];
+  etudiant = champs(PERSONNE + 'matricule:Matricule:ET2026005,filiere:Filière,niveau:Niveau:3ème année');
   enseignant = champs(PERSONNE + 'grade:Grade,departement:Département,specialite:Spécialité');
   entreprise = champs('raisonSociale:Raison sociale,secteurActivite:Secteur,adresse:Adresse,ville:Ville,email:Email,telephone:Téléphone,siteWeb:Site web');
 
@@ -105,29 +95,25 @@ export class Admin {
     if (o === 'Nouveau stage') this.chargerStage();
     this.onglet = o;
     this.api.erreur.set('');
-    if (o === 'Tableau de bord') {
-      this.api.get<any>('/statistiques', r => this.stats = r);
-      this.api.get('/stages', r => {
-        this.stages = r;
-        this.declare = {};
-        // dernière déclaration de l'étudiant, stage par stage
-        r.forEach(s => this.api.get(`/stages/${s.id}/avancements`, liste => {
-          const dernier = [...liste].sort((a, b) => b.dateDeclaration.localeCompare(a.dateDeclaration))[0];
-          if (dernier) this.declare[s.id] = dernier.pourcentage;
-        }));
-      });
-    }
-    if (o === 'Affectations') this.charger();
+    this.chargerStats();
+    if (o === 'Affectations') { this.choix = {}; this.charger(); }
     if (o === 'Étudiants') {
       this.api.get('/filieres', r => this.etudiant = this.etudiant.map(c =>
         c.cle === 'filiere' ? { ...c, options: r.map(f => f.nom) } : c));
     }
   }
+  chargerStats() { this.api.get<any>('/statistiques', r => this.stats = r); }
   charger() {
     this.api.get('/etudiants', r => this.etudiants = r);
     this.api.get('/enseignants', r => this.enseignants = r);
   }
-  affecter(id: number, ens: string) {
-    if (ens) this.api.put(`/etudiants/${id}/encadrant/${ens}`, () => this.charger());
+  choix: Record<number, string> = {};
+  get bilan() {
+    const total = this.etudiants.length, reste = this.etudiants.filter(e => !e.encadrantId).length, faits = total - reste;
+    const s = (n: number) => n > 1 ? 's' : '';
+    return `${faits} étudiant${s(faits)} affecté${s(faits)} sur ${total}` + (reste ? ` — ${reste} étudiant${s(reste)} en attente d’encadrant.` : '.');
+  }
+  affecter(id: number) {
+    this.api.put(`/etudiants/${id}/encadrant/${this.choix[id]}`, () => { delete this.choix[id]; this.charger(); this.chargerStats(); });
   }
 }

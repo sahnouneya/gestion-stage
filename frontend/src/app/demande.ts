@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, EventEmitter, Output, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Api } from './api';
 
@@ -44,38 +44,72 @@ export class Demande {
 
 @Component({
   selector: 'app-demandes-admin',
+  imports: [FormsModule],
   template: `
-    <section class="carte"><h2>Demandes de stage</h2>
+    <section class="carte liste">
+      <div class="titre">
+        <div><h2>Demandes de stage</h2><span>Validation des propositions soumises par les étudiants avant ouverture du stage.</span></div>
+        <div class="filtres" role="group" aria-label="Filtrer les demandes">
+          <button [class.actif]="!traitees" [attr.aria-pressed]="!traitees" (click)="filtrer(false)">En attente ({{ compter(false) }})</button>
+          <button [class.actif]="traitees" [attr.aria-pressed]="traitees" (click)="filtrer(true)">Traitées ({{ compter(true) }})</button>
+        </div>
+      </div>
       <table>
-        <tr><th>Étudiant</th><th>Organisme</th><th>Sujet</th><th>Période</th><th>Statut</th><th>Décision</th></tr>
-        @for (d of demandes; track d.id) {
-          <tr><td>{{ d.etudiant }}</td><td>{{ d.entreprise }}</td><td>{{ d.sujet }}</td><td>{{ d.dateDebut }} au {{ d.dateFin }}</td>
-            <td><span class="badge">{{ d.statut }}</span></td>
-            <td>@if (d.statut === 'EN_ATTENTE') {
-              <select #s><option value="">Encadrant…</option>
-                @for (p of enseignants; track p.id) { <option [value]="p.id" [selected]="p.id === d.enseignantId">{{ p.prenom }} {{ p.nom }}</option> }
-              </select>
-              <button (click)="approuver(d.id, s.value)">Approuver</button>
-              <input placeholder="Motif du refus" #m>
-              <button class="danger" (click)="refuser(d.id, m.value)">Refuser</button>
-            }</td></tr>
-        }
+        <thead><tr><th>Étudiant</th><th>Organisme</th><th>Sujet</th><th>Période</th><th>Statut</th><th class="fin">{{ traitees ? 'Motif du refus' : 'Décision' }}</th></tr></thead>
+        <tbody>
+        @for (d of visibles; track d.id) {
+          <tr><td><b>{{ d.etudiant }}</b></td><td>{{ d.entreprise }}</td><td class="sujet">{{ d.sujet }}</td>
+            <td class="chiffre">{{ jour(d.dateDebut) }} – {{ jour(d.dateFin) }}</td>
+            <td><span class="badge" [class]="d.statut">{{ d.statut }}</span></td>
+            <td class="fin">
+              @if (traitees) { {{ d.motifRefus || '—' }} } @else {
+                <button (click)="ouvrir(d, 'accepter')">Accepter</button>
+                <button class="danger" (click)="ouvrir(d, 'refuser')">Refuser</button>
+              }</td></tr>
+          @if (decision?.id === d.id) {
+            <tr class="detail"><td colspan="6">
+              @if (decision!.action === 'accepter') {
+                <label>Encadrant <select [(ngModel)]="decision!.enseignantId">
+                  <option [ngValue]="null">Choisir…</option>
+                  @for (p of enseignants; track p.id) { <option [ngValue]="p.id">{{ p.prenom }} {{ p.nom }}{{ p.id === d.enseignantId ? ' (souhaité)' : '' }}</option> }
+                </select></label>
+                <button [disabled]="!decision!.enseignantId" (click)="approuver()">Confirmer et créer le stage</button>
+              } @else {
+                <label>Motif du refus <input maxlength="255" placeholder="Visible par l’étudiant" [(ngModel)]="decision!.motif"></label>
+                <button class="danger" (click)="refuser()">Confirmer le refus</button>
+              }
+              <button class="secondaire" (click)="decision = null">Annuler</button></td></tr>
+          }
+        } @empty { <tr><td colspan="6" class="vide">{{ traitees ? 'Aucune demande traitée.' : 'Aucune demande en attente.' }}</td></tr> }
+        </tbody>
       </table>
     </section>`
 })
 export class DemandesAdmin {
   private api = inject(Api);
-  demandes: any[] = []; enseignants: any[] = [];
+  @Output() traitee = new EventEmitter<void>();
+  demandes: any[] = []; enseignants: any[] = []; traitees = false;
+  decision: { id: number; action: 'accepter' | 'refuser'; enseignantId: number | null; motif: string } | null = null;
 
   ngOnInit() {
     this.api.get('/enseignants', r => this.enseignants = r);
     this.charger();
   }
-  charger() { this.api.get('/demandes', r => this.demandes = r); }
-  approuver(id: number, ens: string) {
-    this.api.patch(`/demandes/${id}/approbation${ens ? '?enseignantId=' + ens : ''}`, () => this.charger());
+  charger() { this.decision = null; this.api.get('/demandes', r => this.demandes = r); }
+  filtrer(traitees: boolean) { this.traitees = traitees; this.decision = null; }
+  compter(traitees: boolean) { return this.demandes.filter(d => (d.statut !== 'EN_ATTENTE') === traitees).length; }
+  get visibles() { return this.demandes.filter(d => (d.statut !== 'EN_ATTENTE') === this.traitees); }
+  jour(date?: string) { return date ? date.split('-').reverse().join('/') : '…'; }
+  ouvrir(d: any, action: 'accepter' | 'refuser') {
+    this.decision = { id: d.id, action, enseignantId: d.enseignantId ?? null, motif: '' };
   }
-  refuser(id: number, motif: string) {
-    this.api.patch(`/demandes/${id}/refus?motif=${encodeURIComponent(motif)}`, () => this.charger());
+  private fini = () => { this.charger(); this.traitee.emit(); };
+  approuver() {
+    const { id, enseignantId } = this.decision!;
+    this.api.patch(`/demandes/${id}/approbation?enseignantId=${enseignantId}`, this.fini);
+  }
+  refuser() {
+    const { id, motif } = this.decision!;
+    this.api.patch(`/demandes/${id}/refus?motif=${encodeURIComponent(motif)}`, this.fini);
   }
 }
