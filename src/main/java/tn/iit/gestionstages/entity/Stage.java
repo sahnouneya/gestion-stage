@@ -15,11 +15,6 @@ import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
-import lombok.Builder;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
-import lombok.experimental.SuperBuilder;
 import tn.iit.gestionstages.entity.enums.StatutEtape;
 import tn.iit.gestionstages.entity.enums.StatutStage;
 
@@ -34,10 +29,6 @@ import java.util.List;
  */
 @Entity
 @Table(name = "stages")
-@Getter
-@Setter
-@NoArgsConstructor
-@SuperBuilder
 public class Stage extends BaseEntity {
 
     @NotBlank
@@ -64,7 +55,6 @@ public class Stage extends BaseEntity {
     @NotNull
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
-    @Builder.Default
     private StatutStage statut = StatutStage.EN_ATTENTE;
 
     @NotNull
@@ -79,27 +69,22 @@ public class Stage extends BaseEntity {
 
     @OneToMany(mappedBy = "stage", cascade = CascadeType.ALL, orphanRemoval = true)
     @OrderBy("ordre ASC")
-    @Builder.Default
     private List<EtapeStage> etapes = new ArrayList<>();
 
     @OneToMany(mappedBy = "stage", cascade = CascadeType.ALL, orphanRemoval = true)
     @OrderBy("dateReunion DESC")
-    @Builder.Default
     private List<Reunion> reunions = new ArrayList<>();
 
     @OneToMany(mappedBy = "stage", cascade = CascadeType.ALL, orphanRemoval = true)
     @OrderBy("dateCreation DESC")
-    @Builder.Default
     private List<Observation> observations = new ArrayList<>();
 
     @OneToMany(mappedBy = "stage", cascade = CascadeType.ALL, orphanRemoval = true)
     @OrderBy("dateDeclaration DESC")
-    @Builder.Default
     private List<Avancement> avancements = new ArrayList<>();
 
     @OneToMany(mappedBy = "stage", cascade = CascadeType.ALL, orphanRemoval = true)
     @OrderBy("dateDepot DESC")
-    @Builder.Default
     private List<Livrable> livrables = new ArrayList<>();
 
     // ---------- Methodes de gestion des associations bidirectionnelles ----------
@@ -152,5 +137,109 @@ public class Stage extends BaseEntity {
 
     public boolean toutesEtapesValidees() {
         return !etapes.isEmpty() && etapes.stream().allMatch(e -> e.getStatut() == StatutEtape.VALIDEE);
+    }
+
+    public String getSujet() {
+        return sujet;
+    }
+
+    public void setSujet(String sujet) {
+        this.sujet = sujet;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    public LocalDate getDateDebut() {
+        return dateDebut;
+    }
+
+    public void setDateDebut(LocalDate dateDebut) {
+        this.dateDebut = dateDebut;
+    }
+
+    public LocalDate getDateFin() {
+        return dateFin;
+    }
+
+    public void setDateFin(LocalDate dateFin) {
+        this.dateFin = dateFin;
+    }
+
+    public String getTuteurEntreprise() {
+        return tuteurEntreprise;
+    }
+
+    public void setTuteurEntreprise(String tuteurEntreprise) {
+        this.tuteurEntreprise = tuteurEntreprise;
+    }
+
+    public StatutStage getStatut() {
+        return statut;
+    }
+
+    public void setStatut(StatutStage statut) {
+        this.statut = statut;
+    }
+
+    public Etudiant getEtudiant() {
+        return etudiant;
+    }
+
+    public void setEtudiant(Etudiant etudiant) {
+        this.etudiant = etudiant;
+    }
+
+    public Entreprise getEntreprise() {
+        return entreprise;
+    }
+
+    public void setEntreprise(Entreprise entreprise) {
+        this.entreprise = entreprise;
+    }
+
+    public List<EtapeStage> getEtapes() {
+        return etapes;
+    }
+
+    public void setEtapes(List<EtapeStage> etapes) {
+        this.etapes = etapes;
+    }
+
+    public List<Reunion> getReunions() {
+        return reunions;
+    }
+
+    public void setReunions(List<Reunion> reunions) {
+        this.reunions = reunions;
+    }
+
+    public List<Observation> getObservations() {
+        return observations;
+    }
+
+    public void setObservations(List<Observation> observations) {
+        this.observations = observations;
+    }
+
+    public List<Avancement> getAvancements() {
+        return avancements;
+    }
+
+    public void setAvancements(List<Avancement> avancements) {
+        this.avancements = avancements;
+    }
+
+    public List<Livrable> getLivrables() {
+        return livrables;
+    }
+
+    public void setLivrables(List<Livrable> livrables) {
+        this.livrables = livrables;
     }
 }

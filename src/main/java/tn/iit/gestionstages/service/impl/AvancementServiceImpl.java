@@ -1,6 +1,5 @@
 package tn.iit.gestionstages.service.impl;
 
-import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import tn.iit.gestionstages.entity.Avancement;
@@ -20,7 +19,6 @@ import java.util.Objects;
 import java.util.Optional;
 
 @Service
-@RequiredArgsConstructor
 @Transactional(readOnly = true)
 public class AvancementServiceImpl implements AvancementService {
 
@@ -28,6 +26,16 @@ public class AvancementServiceImpl implements AvancementService {
     private final StageRepository stageRepository;
     private final EtapeStageRepository etapeRepository;
     private final StageAccessChecker accessChecker;
+
+    public AvancementServiceImpl(AvancementRepository avancementRepository,
+                                 StageRepository stageRepository,
+                                 EtapeStageRepository etapeRepository,
+                                 StageAccessChecker accessChecker) {
+        this.avancementRepository = avancementRepository;
+        this.stageRepository = stageRepository;
+        this.etapeRepository = etapeRepository;
+        this.accessChecker = accessChecker;
+    }
 
     @Override
     public List<Avancement> findByStage(Long stageId) {

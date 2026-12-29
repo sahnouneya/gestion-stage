@@ -11,11 +11,6 @@ import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
-import lombok.Builder;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
-import lombok.experimental.SuperBuilder;
 import tn.iit.gestionstages.entity.enums.TypeObservation;
 
 /**
@@ -24,10 +19,6 @@ import tn.iit.gestionstages.entity.enums.TypeObservation;
  */
 @Entity
 @Table(name = "observations")
-@Getter
-@Setter
-@NoArgsConstructor
-@SuperBuilder
 public class Observation extends BaseEntity {
 
     @NotBlank
@@ -38,7 +29,6 @@ public class Observation extends BaseEntity {
     @NotNull
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
-    @Builder.Default
     private TypeObservation type = TypeObservation.OBSERVATION;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
@@ -52,4 +42,44 @@ public class Observation extends BaseEntity {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "reunion_id")
     private Reunion reunion;
+
+    public String getContenu() {
+        return contenu;
+    }
+
+    public void setContenu(String contenu) {
+        this.contenu = contenu;
+    }
+
+    public TypeObservation getType() {
+        return type;
+    }
+
+    public void setType(TypeObservation type) {
+        this.type = type;
+    }
+
+    public Enseignant getAuteur() {
+        return auteur;
+    }
+
+    public void setAuteur(Enseignant auteur) {
+        this.auteur = auteur;
+    }
+
+    public Stage getStage() {
+        return stage;
+    }
+
+    public void setStage(Stage stage) {
+        this.stage = stage;
+    }
+
+    public Reunion getReunion() {
+        return reunion;
+    }
+
+    public void setReunion(Reunion reunion) {
+        this.reunion = reunion;
+    }
 }

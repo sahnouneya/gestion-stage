@@ -1,16 +1,10 @@
 package tn.iit.gestionstages.security;
 
 import jakarta.persistence.*;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
 
 /** Mot de passe (haché) d'une personne, identifiée par son rôle et son id. */
 @Entity
 @Table(name = "comptes", uniqueConstraints = @UniqueConstraint(columnNames = {"role", "personne_id"}))
-@Getter
-@Setter
-@NoArgsConstructor
 public class Compte {
 
     @Id
@@ -26,4 +20,36 @@ public class Compte {
 
     @Column(nullable = false, length = 100)
     private String motDePasse;
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public Role getRole() {
+        return role;
+    }
+
+    public void setRole(Role role) {
+        this.role = role;
+    }
+
+    public Long getPersonneId() {
+        return personneId;
+    }
+
+    public void setPersonneId(Long personneId) {
+        this.personneId = personneId;
+    }
+
+    public String getMotDePasse() {
+        return motDePasse;
+    }
+
+    public void setMotDePasse(String motDePasse) {
+        this.motDePasse = motDePasse;
+    }
 }

@@ -1,6 +1,5 @@
 package tn.iit.gestionstages.service;
 
-import lombok.RequiredArgsConstructor;
 import org.springframework.boot.context.event.ApplicationReadyEvent;
 import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Service;
@@ -14,11 +13,14 @@ import tn.iit.gestionstages.repository.FiliereRepository;
 import java.util.List;
 
 @Service
-@RequiredArgsConstructor
 @Transactional
 public class FiliereService {
 
     private final FiliereRepository filieres;
+
+    public FiliereService(FiliereRepository filieres) {
+        this.filieres = filieres;
+    }
 
     @Transactional(readOnly = true)
     public List<Filiere> findAll() {

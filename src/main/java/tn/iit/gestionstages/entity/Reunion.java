@@ -10,11 +10,6 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
-import lombok.Builder;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
-import lombok.experimental.SuperBuilder;
 import tn.iit.gestionstages.entity.enums.StatutReunion;
 
 import java.time.LocalDateTime;
@@ -24,10 +19,6 @@ import java.time.LocalDateTime;
  */
 @Entity
 @Table(name = "reunions")
-@Getter
-@Setter
-@NoArgsConstructor
-@SuperBuilder
 public class Reunion extends BaseEntity {
 
     @NotNull
@@ -50,10 +41,57 @@ public class Reunion extends BaseEntity {
     @NotNull
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
-    @Builder.Default
     private StatutReunion statut = StatutReunion.PLANIFIEE;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "stage_id", nullable = false)
     private Stage stage;
+
+    public LocalDateTime getDateReunion() {
+        return dateReunion;
+    }
+
+    public void setDateReunion(LocalDateTime dateReunion) {
+        this.dateReunion = dateReunion;
+    }
+
+    public String getLieu() {
+        return lieu;
+    }
+
+    public void setLieu(String lieu) {
+        this.lieu = lieu;
+    }
+
+    public String getOrdreDuJour() {
+        return ordreDuJour;
+    }
+
+    public void setOrdreDuJour(String ordreDuJour) {
+        this.ordreDuJour = ordreDuJour;
+    }
+
+    public String getCompteRendu() {
+        return compteRendu;
+    }
+
+    public void setCompteRendu(String compteRendu) {
+        this.compteRendu = compteRendu;
+    }
+
+    public StatutReunion getStatut() {
+        return statut;
+    }
+
+    public void setStatut(StatutReunion statut) {
+        this.statut = statut;
+    }
+
+    public Stage getStage() {
+        return stage;
+    }
+
+    public void setStage(Stage stage) {
+        this.stage = stage;
+    }
 }

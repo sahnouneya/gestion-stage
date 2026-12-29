@@ -1,7 +1,6 @@
 
 package tn.iit.gestionstages.web;
 import tn.iit.gestionstages.exception.BusinessException;
-import lombok.RequiredArgsConstructor;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -25,13 +24,22 @@ import java.util.List;
 import tn.iit.gestionstages.exception.BusinessException;
 
 @Controller
-@RequiredArgsConstructor
 public class AdminWebController {
 
     private final EtudiantService etudiantService;
     private final EnseignantService enseignantService;
     private final EntrepriseService entrepriseService;
     private final StageService stageService;
+
+    public AdminWebController(EtudiantService etudiantService,
+                              EnseignantService enseignantService,
+                              EntrepriseService entrepriseService,
+                              StageService stageService) {
+        this.etudiantService = etudiantService;
+        this.enseignantService = enseignantService;
+        this.entrepriseService = entrepriseService;
+        this.stageService = stageService;
+    }
 
 
 

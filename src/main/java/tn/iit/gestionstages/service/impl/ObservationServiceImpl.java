@@ -1,6 +1,5 @@
 package tn.iit.gestionstages.service.impl;
 
-import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import tn.iit.gestionstages.entity.Enseignant;
@@ -21,7 +20,6 @@ import java.util.List;
 import java.util.Objects;
 
 @Service
-@RequiredArgsConstructor
 @Transactional(readOnly = true)
 public class ObservationServiceImpl implements ObservationService {
 
@@ -29,6 +27,16 @@ public class ObservationServiceImpl implements ObservationService {
     private final StageRepository stageRepository;
     private final ReunionRepository reunionRepository;
     private final StageAccessChecker accessChecker;
+
+    public ObservationServiceImpl(ObservationRepository observationRepository,
+                                  StageRepository stageRepository,
+                                  ReunionRepository reunionRepository,
+                                  StageAccessChecker accessChecker) {
+        this.observationRepository = observationRepository;
+        this.stageRepository = stageRepository;
+        this.reunionRepository = reunionRepository;
+        this.accessChecker = accessChecker;
+    }
 
     @Override
     public List<Observation> findByStage(Long stageId) {

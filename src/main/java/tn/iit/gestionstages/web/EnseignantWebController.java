@@ -3,7 +3,6 @@ package tn.iit.gestionstages.web;
 
 import org.springframework.security.access.prepost.PreAuthorize;
 import tn.iit.gestionstages.security.UtilisateurId;
-import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -39,13 +38,22 @@ import org.springframework.web.bind.annotation.PathVariable;
 import tn.iit.gestionstages.entity.EtapeStage;
 
 @Controller
-@RequiredArgsConstructor
 public class EnseignantWebController {
 
     private final ReunionService reunionService;
     private final StageService stageService;
     private final ObservationService observationService;
     private final EtapeStageService etapeStageService;
+
+    public EnseignantWebController(ReunionService reunionService,
+                                   StageService stageService,
+                                   ObservationService observationService,
+                                   EtapeStageService etapeStageService) {
+        this.reunionService = reunionService;
+        this.stageService = stageService;
+        this.observationService = observationService;
+        this.etapeStageService = etapeStageService;
+    }
 
     @GetMapping("/enseignant/dashboard")
     public String dashboard() {

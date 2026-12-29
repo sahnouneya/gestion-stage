@@ -1,6 +1,5 @@
 package tn.iit.gestionstages.web;
 
-import lombok.RequiredArgsConstructor;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -15,12 +14,19 @@ import java.time.LocalDate;
 
 /** Accès limité par rôle grâce aux règles /etudiant/** et /admin/** de SecurityWeb. */
 @Controller
-@RequiredArgsConstructor
 public class DemandeWebController {
 
     private final DemandeStageService demandes;
     private final EntrepriseService entreprises;
     private final EnseignantService enseignantService;
+
+    public DemandeWebController(DemandeStageService demandes,
+                                EntrepriseService entreprises,
+                                EnseignantService enseignantService) {
+        this.demandes = demandes;
+        this.entreprises = entreprises;
+        this.enseignantService = enseignantService;
+    }
 
     @GetMapping("/etudiant/demande")
     public String formulaire(@UtilisateurId Long etudiantId, Model model) {

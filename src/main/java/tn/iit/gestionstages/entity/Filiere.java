@@ -1,15 +1,9 @@
 package tn.iit.gestionstages.entity;
 
 import jakarta.persistence.*;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
 
 @Entity
 @Table(name = "filieres")
-@Getter
-@Setter
-@NoArgsConstructor
 public class Filiere {
 
     @Id
@@ -19,7 +13,26 @@ public class Filiere {
     @Column(nullable = false, unique = true, length = 80)
     private String nom;
 
+    public Filiere() {
+    }
+
     public Filiere(String nom) {
+        this.nom = nom;
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public String getNom() {
+        return nom;
+    }
+
+    public void setNom(String nom) {
         this.nom = nom;
     }
 }

@@ -1,6 +1,5 @@
 package tn.iit.gestionstages.security;
 
-import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -13,7 +12,6 @@ import tn.iit.gestionstages.repository.EtudiantRepository;
 import java.util.Optional;
 
 @Service
-@RequiredArgsConstructor
 @Transactional
 public class CompteService {
 
@@ -22,6 +20,18 @@ public class CompteService {
     private final EnseignantRepository enseignants;
     private final EtudiantRepository etudiants;
     private final PasswordEncoder encodeur;
+
+    public CompteService(CompteRepository comptes,
+                         AdministrateurRepository administrateurs,
+                         EnseignantRepository enseignants,
+                         EtudiantRepository etudiants,
+                         PasswordEncoder encodeur) {
+        this.comptes = comptes;
+        this.administrateurs = administrateurs;
+        this.enseignants = enseignants;
+        this.etudiants = etudiants;
+        this.encodeur = encodeur;
+    }
 
     public record Identite(Long id, Role role, String email, String nom) {
     }

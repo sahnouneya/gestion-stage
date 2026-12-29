@@ -1,6 +1,5 @@
 package tn.iit.gestionstages.security;
 
-import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import java.nio.charset.StandardCharsets;
@@ -12,12 +11,15 @@ import java.time.Instant;
 import java.util.*;
 
 @Service
-@RequiredArgsConstructor
 @Transactional
 public class SessionService {
     public static final Duration DUREE_REFRESH = Duration.ofDays(7);
     private final RefreshTokenRepository depot;
     private final SecureRandom alea = new SecureRandom();
+
+    public SessionService(RefreshTokenRepository depot) {
+        this.depot = depot;
+    }
 
     public record Emission(String refresh, String famille, CompteService.Identite identite) {
     }

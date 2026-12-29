@@ -3,7 +3,6 @@ package tn.iit.gestionstages.security;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
-import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseCookie;
@@ -26,7 +25,6 @@ import java.time.Instant;
 import java.util.Map;
 
 @RestController
-@RequiredArgsConstructor
 public class AuthController {
 
     private final CompteService comptes;
@@ -36,6 +34,13 @@ public class AuthController {
 
     @Value("${app.jwt.cookie-secure:true}")
     private boolean cookieSecure;
+
+    public AuthController(CompteService comptes, JwtEncoder encodeur, SessionService sessions, CsrfSigne csrf) {
+        this.comptes = comptes;
+        this.encodeur = encodeur;
+        this.sessions = sessions;
+        this.csrf = csrf;
+    }
 
     public record Connexion(@NotBlank String email, @NotBlank String motDePasse) {
     }

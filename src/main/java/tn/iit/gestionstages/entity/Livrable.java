@@ -12,11 +12,6 @@ import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
-import lombok.Builder;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
-import lombok.experimental.SuperBuilder;
 import org.hibernate.validator.constraints.URL;
 import tn.iit.gestionstages.entity.enums.TypeLivrable;
 
@@ -28,10 +23,6 @@ import java.time.LocalDateTime;
  */
 @Entity
 @Table(name = "livrables")
-@Getter
-@Setter
-@NoArgsConstructor
-@SuperBuilder
 public class Livrable extends BaseEntity {
 
     @NotBlank
@@ -52,7 +43,6 @@ public class Livrable extends BaseEntity {
     @NotNull
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 30)
-    @Builder.Default
     private TypeLivrable type = TypeLivrable.AUTRE;
 
     @Column(name = "date_depot", nullable = false)
@@ -71,5 +61,61 @@ public class Livrable extends BaseEntity {
         if (dateDepot == null) {
             dateDepot = LocalDateTime.now();
         }
+    }
+
+    public String getTitre() {
+        return titre;
+    }
+
+    public void setTitre(String titre) {
+        this.titre = titre;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    public String getLien() {
+        return lien;
+    }
+
+    public void setLien(String lien) {
+        this.lien = lien;
+    }
+
+    public TypeLivrable getType() {
+        return type;
+    }
+
+    public void setType(TypeLivrable type) {
+        this.type = type;
+    }
+
+    public LocalDateTime getDateDepot() {
+        return dateDepot;
+    }
+
+    public void setDateDepot(LocalDateTime dateDepot) {
+        this.dateDepot = dateDepot;
+    }
+
+    public Stage getStage() {
+        return stage;
+    }
+
+    public void setStage(Stage stage) {
+        this.stage = stage;
+    }
+
+    public EtapeStage getEtape() {
+        return etape;
+    }
+
+    public void setEtape(EtapeStage etape) {
+        this.etape = etape;
     }
 }

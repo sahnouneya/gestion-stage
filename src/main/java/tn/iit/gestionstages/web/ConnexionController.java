@@ -2,7 +2,6 @@ package tn.iit.gestionstages.web;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -18,12 +17,17 @@ import tn.iit.gestionstages.security.SessionService;
 
 /** Réutilise AuthController : une seule logique de session pour Angular et Thymeleaf. */
 @Controller
-@RequiredArgsConstructor
 public class ConnexionController {
 
     private final AuthController auth;
     private final CompteService comptes;
     private final SessionService sessions;
+
+    public ConnexionController(AuthController auth, CompteService comptes, SessionService sessions) {
+        this.auth = auth;
+        this.comptes = comptes;
+        this.sessions = sessions;
+    }
 
     @GetMapping("/connexion")
     public String formulaire() {

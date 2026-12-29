@@ -1,6 +1,5 @@
 package tn.iit.gestionstages.service.impl;
 
-import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import tn.iit.gestionstages.entity.Reunion;
@@ -18,7 +17,6 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
-@RequiredArgsConstructor
 @Transactional(readOnly = true)
 public class ReunionServiceImpl implements ReunionService {
 
@@ -26,6 +24,16 @@ public class ReunionServiceImpl implements ReunionService {
     private final StageRepository stageRepository;
     private final ObservationRepository observationRepository;
     private final StageAccessChecker accessChecker;
+
+    public ReunionServiceImpl(ReunionRepository reunionRepository,
+                              StageRepository stageRepository,
+                              ObservationRepository observationRepository,
+                              StageAccessChecker accessChecker) {
+        this.reunionRepository = reunionRepository;
+        this.stageRepository = stageRepository;
+        this.observationRepository = observationRepository;
+        this.accessChecker = accessChecker;
+    }
 
     @Override
     public List<Reunion> findByStage(Long stageId) {

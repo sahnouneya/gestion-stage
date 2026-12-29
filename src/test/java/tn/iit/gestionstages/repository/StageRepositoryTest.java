@@ -78,13 +78,30 @@ class StageRepositoryTest {
     @Test
     void cascadeEtOrphanRemovalSurLeSuivi() {
         Stage s = stage(etudiant, entreprise);
-        s.ajouterEtape(EtapeStage.builder().titre("Conception").ordre(1).build());
-        s.ajouterEtape(EtapeStage.builder().titre("Realisation").ordre(2).build());
-        Reunion r = Reunion.builder().dateReunion(LocalDateTime.now()).build();
+        EtapeStage conception = new EtapeStage();
+        conception.setTitre("Conception");
+        conception.setOrdre(1);
+        s.ajouterEtape(conception);
+        EtapeStage realisation = new EtapeStage();
+        realisation.setTitre("Realisation");
+        realisation.setOrdre(2);
+        s.ajouterEtape(realisation);
+        Reunion r = new Reunion();
+        r.setDateReunion(LocalDateTime.now());
         s.ajouterReunion(r);
-        s.ajouterObservation(Observation.builder().contenu("RAS").auteur(encadrant).reunion(r).build());
-        s.ajouterAvancement(Avancement.builder().description("Debut").pourcentage(10).build());
-        s.ajouterLivrable(Livrable.builder().titre("Repo").lien("https://github.com/x/y").build());
+        Observation observation = new Observation();
+        observation.setContenu("RAS");
+        observation.setAuteur(encadrant);
+        observation.setReunion(r);
+        s.ajouterObservation(observation);
+        Avancement avancement = new Avancement();
+        avancement.setDescription("Debut");
+        avancement.setPourcentage(10);
+        s.ajouterAvancement(avancement);
+        Livrable livrable = new Livrable();
+        livrable.setTitre("Repo");
+        livrable.setLien("https://github.com/x/y");
+        s.ajouterLivrable(livrable);
         stageRepository.saveAndFlush(s);
         em.clear();
 
@@ -112,8 +129,14 @@ class StageRepositoryTest {
     @Test
     void ordreEtapeUniqueParStage() {
         Stage s = stage(etudiant, entreprise);
-        s.ajouterEtape(EtapeStage.builder().titre("A").ordre(1).build());
-        s.ajouterEtape(EtapeStage.builder().titre("B").ordre(1).build());
+        EtapeStage etapeA = new EtapeStage();
+        etapeA.setTitre("A");
+        etapeA.setOrdre(1);
+        s.ajouterEtape(etapeA);
+        EtapeStage etapeB = new EtapeStage();
+        etapeB.setTitre("B");
+        etapeB.setOrdre(1);
+        s.ajouterEtape(etapeB);
 
         assertThatThrownBy(() -> stageRepository.saveAndFlush(s))
                 .isInstanceOf(DataIntegrityViolationException.class);
@@ -122,9 +145,19 @@ class StageRepositoryTest {
     @Test
     void tauxAvancementCalculeParLEntite() {
         Stage s = stage(etudiant, entreprise);
-        s.ajouterEtape(EtapeStage.builder().titre("A").ordre(1).statut(StatutEtape.VALIDEE).build());
-        s.ajouterEtape(EtapeStage.builder().titre("B").ordre(2).build());
-        s.ajouterEtape(EtapeStage.builder().titre("C").ordre(3).build());
+        EtapeStage etapeA = new EtapeStage();
+        etapeA.setTitre("A");
+        etapeA.setOrdre(1);
+        etapeA.setStatut(StatutEtape.VALIDEE);
+        s.ajouterEtape(etapeA);
+        EtapeStage etapeB = new EtapeStage();
+        etapeB.setTitre("B");
+        etapeB.setOrdre(2);
+        s.ajouterEtape(etapeB);
+        EtapeStage etapeC = new EtapeStage();
+        etapeC.setTitre("C");
+        etapeC.setOrdre(3);
+        s.ajouterEtape(etapeC);
 
         assertThat(s.getTauxAvancement()).isEqualTo(33);
         assertThat(s.toutesEtapesValidees()).isFalse();
@@ -133,8 +166,15 @@ class StageRepositoryTest {
     @Test
     void requetesStatistiques() {
         Stage s1 = stage(etudiant, entreprise);
-        s1.ajouterEtape(EtapeStage.builder().titre("A").ordre(1).statut(StatutEtape.VALIDEE).build());
-        s1.ajouterEtape(EtapeStage.builder().titre("B").ordre(2).build());
+        EtapeStage etapeA = new EtapeStage();
+        etapeA.setTitre("A");
+        etapeA.setOrdre(1);
+        etapeA.setStatut(StatutEtape.VALIDEE);
+        s1.ajouterEtape(etapeA);
+        EtapeStage etapeB = new EtapeStage();
+        etapeB.setTitre("B");
+        etapeB.setOrdre(2);
+        s1.ajouterEtape(etapeB);
         stageRepository.save(s1);
 
         Etudiant e2 = em.persist(etudiant("ET2"));
@@ -161,9 +201,14 @@ class StageRepositoryTest {
     @Test
     void detacherReunionConserveLesObservations() {
         Stage s = stage(etudiant, entreprise);
-        Reunion r = Reunion.builder().dateReunion(LocalDateTime.now()).build();
+        Reunion r = new Reunion();
+        r.setDateReunion(LocalDateTime.now());
         s.ajouterReunion(r);
-        s.ajouterObservation(Observation.builder().contenu("Note").auteur(encadrant).reunion(r).build());
+        Observation observation = new Observation();
+        observation.setContenu("Note");
+        observation.setAuteur(encadrant);
+        observation.setReunion(r);
+        s.ajouterObservation(observation);
         stageRepository.saveAndFlush(s);
 
         int maj = observationRepository.detacherReunion(r.getId());

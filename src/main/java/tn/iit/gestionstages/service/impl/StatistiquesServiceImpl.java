@@ -1,6 +1,5 @@
 package tn.iit.gestionstages.service.impl;
 
-import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import tn.iit.gestionstages.entity.enums.StatutEtape;
@@ -22,7 +21,6 @@ import java.util.List;
 import java.util.Map;
 
 @Service
-@RequiredArgsConstructor
 @Transactional(readOnly = true)
 public class StatistiquesServiceImpl implements StatistiquesService {
 
@@ -32,6 +30,20 @@ public class StatistiquesServiceImpl implements StatistiquesService {
     private final StageRepository stageRepository;
     private final EtapeStageRepository etapeRepository;
     private final ReunionRepository reunionRepository;
+
+    public StatistiquesServiceImpl(EtudiantRepository etudiantRepository,
+                                   EnseignantRepository enseignantRepository,
+                                   EntrepriseRepository entrepriseRepository,
+                                   StageRepository stageRepository,
+                                   EtapeStageRepository etapeRepository,
+                                   ReunionRepository reunionRepository) {
+        this.etudiantRepository = etudiantRepository;
+        this.enseignantRepository = enseignantRepository;
+        this.entrepriseRepository = entrepriseRepository;
+        this.stageRepository = stageRepository;
+        this.etapeRepository = etapeRepository;
+        this.reunionRepository = reunionRepository;
+    }
 
     @Override
     public StatistiquesStages getStatistiques() {

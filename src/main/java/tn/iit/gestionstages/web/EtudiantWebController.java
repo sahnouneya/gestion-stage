@@ -4,7 +4,6 @@ package tn.iit.gestionstages.web;
 import tn.iit.gestionstages.security.UtilisateurId;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
-import lombok.RequiredArgsConstructor;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestParam;
 import tn.iit.gestionstages.entity.Stage;
@@ -22,7 +21,6 @@ import tn.iit.gestionstages.entity.enums.TypeLivrable;
 
 import tn.iit.gestionstages.service.ObservationService;
 
-@RequiredArgsConstructor
 @Controller
 public class EtudiantWebController {
 
@@ -30,6 +28,16 @@ public class EtudiantWebController {
     private final AvancementService avancementService;
     private final LivrableService livrableService;
     private final ObservationService observationService;
+
+    public EtudiantWebController(StageService stageService,
+                                 AvancementService avancementService,
+                                 LivrableService livrableService,
+                                 ObservationService observationService) {
+        this.stageService = stageService;
+        this.avancementService = avancementService;
+        this.livrableService = livrableService;
+        this.observationService = observationService;
+    }
 
     @GetMapping("/etudiant/dashboard")
     public String dashboard() {

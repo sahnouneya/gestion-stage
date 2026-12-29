@@ -1,6 +1,5 @@
 package tn.iit.gestionstages.service.impl;
 
-import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import tn.iit.gestionstages.entity.EtapeStage;
@@ -18,7 +17,6 @@ import java.util.List;
 import java.util.Objects;
 
 @Service
-@RequiredArgsConstructor
 @Transactional(readOnly = true)
 public class LivrableServiceImpl implements LivrableService {
 
@@ -26,6 +24,16 @@ public class LivrableServiceImpl implements LivrableService {
     private final StageRepository stageRepository;
     private final EtapeStageRepository etapeRepository;
     private final StageAccessChecker accessChecker;
+
+    public LivrableServiceImpl(LivrableRepository livrableRepository,
+                               StageRepository stageRepository,
+                               EtapeStageRepository etapeRepository,
+                               StageAccessChecker accessChecker) {
+        this.livrableRepository = livrableRepository;
+        this.stageRepository = stageRepository;
+        this.etapeRepository = etapeRepository;
+        this.accessChecker = accessChecker;
+    }
 
     @Override
     public List<Livrable> findByStage(Long stageId) {

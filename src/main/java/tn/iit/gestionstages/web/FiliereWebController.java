@@ -1,6 +1,5 @@
 package tn.iit.gestionstages.web;
 
-import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 import tn.iit.gestionstages.service.FiliereService;
@@ -8,10 +7,13 @@ import tn.iit.gestionstages.service.FiliereService;
 /** Accès réservé à l'administrateur par la règle /admin/** de SecurityWeb. */
 @Controller
 @RequestMapping("/admin/filieres")
-@RequiredArgsConstructor
 public class FiliereWebController {
 
     private final FiliereService filieres;
+
+    public FiliereWebController(FiliereService filieres) {
+        this.filieres = filieres;
+    }
 
     @GetMapping
     public String lister() {

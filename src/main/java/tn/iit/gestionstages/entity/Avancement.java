@@ -12,10 +12,6 @@ import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
-import lombok.experimental.SuperBuilder;
 
 import java.time.LocalDateTime;
 
@@ -24,10 +20,6 @@ import java.time.LocalDateTime;
  */
 @Entity
 @Table(name = "avancements")
-@Getter
-@Setter
-@NoArgsConstructor
-@SuperBuilder
 public class Avancement extends BaseEntity {
 
     @NotBlank
@@ -61,5 +53,53 @@ public class Avancement extends BaseEntity {
         if (dateDeclaration == null) {
             dateDeclaration = LocalDateTime.now();
         }
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    public Integer getPourcentage() {
+        return pourcentage;
+    }
+
+    public void setPourcentage(Integer pourcentage) {
+        this.pourcentage = pourcentage;
+    }
+
+    public String getDifficultes() {
+        return difficultes;
+    }
+
+    public void setDifficultes(String difficultes) {
+        this.difficultes = difficultes;
+    }
+
+    public LocalDateTime getDateDeclaration() {
+        return dateDeclaration;
+    }
+
+    public void setDateDeclaration(LocalDateTime dateDeclaration) {
+        this.dateDeclaration = dateDeclaration;
+    }
+
+    public Stage getStage() {
+        return stage;
+    }
+
+    public void setStage(Stage stage) {
+        this.stage = stage;
+    }
+
+    public EtapeStage getEtape() {
+        return etape;
+    }
+
+    public void setEtape(EtapeStage etape) {
+        this.etape = etape;
     }
 }

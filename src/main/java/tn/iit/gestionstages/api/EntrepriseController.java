@@ -1,6 +1,5 @@
 package tn.iit.gestionstages.api;
 
-import lombok.RequiredArgsConstructor;
 import org.springframework.security.access.prepost.PreAuthorize;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
@@ -15,12 +14,16 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/entreprises")
-@RequiredArgsConstructor
 @PreAuthorize("hasRole('ADMIN')")
 public class EntrepriseController {
 
     private final EntrepriseService entrepriseService;
     private final StageService stageService;
+
+    public EntrepriseController(EntrepriseService entrepriseService, StageService stageService) {
+        this.entrepriseService = entrepriseService;
+        this.stageService = stageService;
+    }
 
     @GetMapping
     public List<EntrepriseResponse> lister(@RequestParam(required = false) String q) {

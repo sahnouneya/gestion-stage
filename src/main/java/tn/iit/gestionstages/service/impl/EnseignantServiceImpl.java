@@ -1,6 +1,5 @@
 package tn.iit.gestionstages.service.impl;
 
-import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
@@ -17,13 +16,20 @@ import tn.iit.gestionstages.service.EnseignantService;
 import java.util.List;
 
 @Service
-@RequiredArgsConstructor
 @Transactional(readOnly = true)
 public class EnseignantServiceImpl implements EnseignantService {
 
     private final EnseignantRepository enseignantRepository;
     private final EtudiantRepository etudiantRepository;
     private final ObservationRepository observationRepository;
+
+    public EnseignantServiceImpl(EnseignantRepository enseignantRepository,
+                                 EtudiantRepository etudiantRepository,
+                                 ObservationRepository observationRepository) {
+        this.enseignantRepository = enseignantRepository;
+        this.etudiantRepository = etudiantRepository;
+        this.observationRepository = observationRepository;
+    }
 
     @Override
     public List<Enseignant> findAll() {

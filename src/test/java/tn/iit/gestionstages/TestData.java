@@ -14,22 +14,40 @@ public final class TestData {
     }
 
     public static Etudiant etudiant(String matricule) {
-        return Etudiant.builder().matricule(matricule).nom("Nom" + matricule).prenom("Prenom")
-                .email(matricule.toLowerCase() + "@iit.tn").filiere("GL").niveau("3").build();
+        Etudiant etudiant = new Etudiant();
+        etudiant.setMatricule(matricule);
+        etudiant.setNom("Nom" + matricule);
+        etudiant.setPrenom("Prenom");
+        etudiant.setEmail(matricule.toLowerCase() + "@iit.tn");
+        etudiant.setFiliere("GL");
+        etudiant.setNiveau("3");
+        return etudiant;
     }
 
     public static Enseignant enseignant(String code) {
-        return Enseignant.builder().nom("Ens" + code).prenom("Prof")
-                .email("ens" + code.toLowerCase() + "@iit.tn").departement("Informatique").build();
+        Enseignant enseignant = new Enseignant();
+        enseignant.setNom("Ens" + code);
+        enseignant.setPrenom("Prof");
+        enseignant.setEmail("ens" + code.toLowerCase() + "@iit.tn");
+        enseignant.setDepartement("Informatique");
+        return enseignant;
     }
 
     public static Entreprise entreprise(String nom) {
-        return Entreprise.builder().raisonSociale(nom).ville("Tunis").secteurActivite("IT").build();
+        Entreprise entreprise = new Entreprise();
+        entreprise.setRaisonSociale(nom);
+        entreprise.setVille("Tunis");
+        entreprise.setSecteurActivite("IT");
+        return entreprise;
     }
 
     public static Stage stage(Etudiant etudiant, Entreprise entreprise) {
-        return Stage.builder().sujet("Sujet " + etudiant.getMatricule())
-                .dateDebut(LocalDate.of(2027, 2, 1)).dateFin(LocalDate.of(2027, 6, 30))
-                .etudiant(etudiant).entreprise(entreprise).build();
+        Stage stage = new Stage();
+        stage.setSujet("Sujet " + etudiant.getMatricule());
+        stage.setDateDebut(LocalDate.of(2027, 2, 1));
+        stage.setDateFin(LocalDate.of(2027, 6, 30));
+        stage.setEtudiant(etudiant);
+        stage.setEntreprise(entreprise);
+        return stage;
     }
 }

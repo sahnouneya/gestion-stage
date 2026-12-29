@@ -1,6 +1,5 @@
 package tn.iit.gestionstages.service;
 
-import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import tn.iit.gestionstages.entity.DemandeStage;
@@ -14,7 +13,6 @@ import java.util.List;
 
 /** L'étudiant propose, l'administrateur approuve : le stage n'est créé qu'à l'approbation. */
 @Service
-@RequiredArgsConstructor
 @Transactional
 public class DemandeStageService {
 
@@ -23,6 +21,18 @@ public class DemandeStageService {
     private final EnseignantService enseignants;
     private final EntrepriseService entreprises;
     private final StageService stages;
+
+    public DemandeStageService(DemandeStageRepository demandes,
+                               EtudiantService etudiants,
+                               EnseignantService enseignants,
+                               EntrepriseService entreprises,
+                               StageService stages) {
+        this.demandes = demandes;
+        this.etudiants = etudiants;
+        this.enseignants = enseignants;
+        this.entreprises = entreprises;
+        this.stages = stages;
+    }
 
     public record Saisie(Long entrepriseId, String sujet, String description, LocalDate dateDebut,
                          LocalDate dateFin, String tuteurEntreprise, Long enseignantId) {

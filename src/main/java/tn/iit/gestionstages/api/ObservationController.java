@@ -1,6 +1,5 @@
 package tn.iit.gestionstages.api;
 
-import lombok.RequiredArgsConstructor;
 import org.springframework.security.access.prepost.PreAuthorize;
 import tn.iit.gestionstages.security.UtilisateurId;
 import jakarta.validation.Valid;
@@ -16,12 +15,16 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api")
-@RequiredArgsConstructor
 @PreAuthorize("hasRole('ADMIN')")
 public class ObservationController {
 
     private final ObservationService observationService;
     private final StageService stageService;
+
+    public ObservationController(ObservationService observationService, StageService stageService) {
+        this.observationService = observationService;
+        this.stageService = stageService;
+    }
 
     @PreAuthorize("hasRole('ADMIN') or @acces.stage(#stageId)")
     @GetMapping("/stages/{stageId}/observations")

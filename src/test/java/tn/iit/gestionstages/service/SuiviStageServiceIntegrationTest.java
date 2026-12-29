@@ -69,9 +69,11 @@ class SuiviStageServiceIntegrationTest {
     }
 
     private Stage creerStage() {
-        return stageService.create(Stage.builder().sujet("Sujet")
-                .dateDebut(LocalDate.of(2027, 2, 1)).dateFin(LocalDate.of(2027, 6, 30)).build(),
-                etudiant.getId(), entreprise.getId());
+        Stage stage = new Stage();
+        stage.setSujet("Sujet");
+        stage.setDateDebut(LocalDate.of(2027, 2, 1));
+        stage.setDateFin(LocalDate.of(2027, 6, 30));
+        return stageService.create(stage, etudiant.getId(), entreprise.getId());
     }
 
     // ---------- Administrateur ----------
@@ -107,9 +109,11 @@ class SuiviStageServiceIntegrationTest {
 
     @Test
     void reglesDeCreationDuStage() {
-        assertThatThrownBy(() -> stageService.create(Stage.builder().sujet("x")
-                .dateDebut(LocalDate.of(2027, 6, 1)).dateFin(LocalDate.of(2027, 2, 1)).build(),
-                etudiant.getId(), entreprise.getId()))
+        Stage stageInvalide = new Stage();
+        stageInvalide.setSujet("x");
+        stageInvalide.setDateDebut(LocalDate.of(2027, 6, 1));
+        stageInvalide.setDateFin(LocalDate.of(2027, 2, 1));
+        assertThatThrownBy(() -> stageService.create(stageInvalide, etudiant.getId(), entreprise.getId()))
                 .isInstanceOf(BusinessException.class).hasMessageContaining("date de fin");
 
         creerStage();
@@ -136,26 +140,33 @@ class SuiviStageServiceIntegrationTest {
         assertThat(etapes).hasSize(5).extracting(EtapeStage::getOrdre).containsExactly(1, 2, 3, 4, 5);
 
         // Etudiant : declare son avancement -> etape et stage demarrent
-        avancementService.declarer(stage.getId(), etudiant.getId(),
-                Avancement.builder().description("CDC en cours").pourcentage(50).build(), etapes.get(0).getId());
+        Avancement avancement = new Avancement();
+        avancement.setDescription("CDC en cours");
+        avancement.setPourcentage(50);
+        avancementService.declarer(stage.getId(), etudiant.getId(), avancement, etapes.get(0).getId());
         assertThat(etapeService.findById(etapes.get(0).getId()).getStatut()).isEqualTo(StatutEtape.EN_COURS);
         assertThat(stageService.findById(stage.getId()).getStatut()).isEqualTo(StatutStage.EN_COURS);
 
         // Etudiant : depose un livrable
-        livrableService.deposer(stage.getId(), etudiant.getId(),
-                Livrable.builder().titre("CDC").lien("https://drive.google.com/x").build(), etapes.get(0).getId());
+        Livrable livrable = new Livrable();
+        livrable.setTitre("CDC");
+        livrable.setLien("https://drive.google.com/x");
+        livrableService.deposer(stage.getId(), etudiant.getId(), livrable, etapes.get(0).getId());
         assertThat(livrableService.findByStage(stage.getId())).hasSize(1);
 
         // Enseignant : reunion + observation
-        Reunion reunion = reunionService.planifier(stage.getId(), encadrant.getId(),
-                Reunion.builder().dateReunion(LocalDateTime.now().plusDays(2)).lieu("B12").build());
+        Reunion reunionAPlanifier = new Reunion();
+        reunionAPlanifier.setDateReunion(LocalDateTime.now().plusDays(2));
+        reunionAPlanifier.setLieu("B12");
+        Reunion reunion = reunionService.planifier(stage.getId(), encadrant.getId(), reunionAPlanifier);
         assertThat(reunionService.findAVenir(encadrant.getId())).containsExactly(reunion);
         reunionService.marquerRealisee(reunion.getId(), encadrant.getId(), "OK");
         assertThat(reunionService.findById(reunion.getId()).getStatut()).isEqualTo(StatutReunion.REALISEE);
 
-        observationService.ajouter(stage.getId(), encadrant.getId(),
-                Observation.builder().contenu("Detailler les besoins").type(TypeObservation.RECOMMANDATION).build(),
-                reunion.getId());
+        Observation observation = new Observation();
+        observation.setContenu("Detailler les besoins");
+        observation.setType(TypeObservation.RECOMMANDATION);
+        observationService.ajouter(stage.getId(), encadrant.getId(), observation, reunion.getId());
         List<Observation> obs = observationService.findByStage(stage.getId());
         assertThat(obs).hasSize(1);
         assertThat(obs.get(0).getAuteur()).isEqualTo(encadrant);
@@ -177,26 +188,33 @@ class SuiviStageServiceIntegrationTest {
         stageService.changerStatut(stage.getId(), StatutStage.VALIDE);
 
         // Stage cloture : plus de suivi possible
-        assertThatThrownBy(() -> avancementService.declarer(stage.getId(), etudiant.getId(),
-                Avancement.builder().description("x").pourcentage(100).build(), null))
+        Avancement avancementRefuse = new Avancement();
+        avancementRefuse.setDescription("x");
+        avancementRefuse.setPourcentage(100);
+        assertThatThrownBy(() -> avancementService.declarer(stage.getId(), etudiant.getId(), avancementRefuse, null))
                 .isInstanceOf(BusinessException.class);
     }
 
     @Test
     void controleDAccesSurLeSuivi() {
         Stage stage = creerStage();
-        EtapeStage etape = etapeService.ajouter(stage.getId(), EtapeStage.builder().titre("Conception").build());
+        EtapeStage conception = new EtapeStage();
+        conception.setTitre("Conception");
+        EtapeStage etape = etapeService.ajouter(stage.getId(), conception);
         assertThat(etape.getOrdre()).isEqualTo(1);
 
         Etudiant intrus = etudiantService.create(etudiant("ET9"));
 
         assertThatThrownBy(() -> etapeService.valider(etape.getId(), autreEnseignant.getId(), null))
                 .isInstanceOf(AccessDeniedBusinessException.class);
-        assertThatThrownBy(() -> reunionService.planifier(stage.getId(), autreEnseignant.getId(),
-                Reunion.builder().dateReunion(LocalDateTime.now()).build()))
+        Reunion reunionRefusee = new Reunion();
+        reunionRefusee.setDateReunion(LocalDateTime.now());
+        assertThatThrownBy(() -> reunionService.planifier(stage.getId(), autreEnseignant.getId(), reunionRefusee))
                 .isInstanceOf(AccessDeniedBusinessException.class);
-        assertThatThrownBy(() -> avancementService.declarer(stage.getId(), intrus.getId(),
-                Avancement.builder().description("x").pourcentage(1).build(), null))
+        Avancement avancementRefuse = new Avancement();
+        avancementRefuse.setDescription("x");
+        avancementRefuse.setPourcentage(1);
+        assertThatThrownBy(() -> avancementService.declarer(stage.getId(), intrus.getId(), avancementRefuse, null))
                 .isInstanceOf(AccessDeniedBusinessException.class);
         assertThatThrownBy(() -> etapeService.rejeter(etape.getId(), encadrant.getId(), "x"))
                 .isInstanceOf(BusinessException.class).hasMessageContaining("soumise");
@@ -205,13 +223,19 @@ class SuiviStageServiceIntegrationTest {
     @Test
     void suppressionEtapeEtReunionDetacheLesElementsLies() {
         Stage stage = creerStage();
-        EtapeStage etape = etapeService.ajouter(stage.getId(), EtapeStage.builder().titre("A").build());
-        avancementService.declarer(stage.getId(), etudiant.getId(),
-                Avancement.builder().description("x").pourcentage(10).build(), etape.getId());
-        Reunion reunion = reunionService.planifier(stage.getId(), encadrant.getId(),
-                Reunion.builder().dateReunion(LocalDateTime.now()).build());
-        observationService.ajouter(stage.getId(), encadrant.getId(),
-                Observation.builder().contenu("obs").build(), reunion.getId());
+        EtapeStage nouvelleEtape = new EtapeStage();
+        nouvelleEtape.setTitre("A");
+        EtapeStage etape = etapeService.ajouter(stage.getId(), nouvelleEtape);
+        Avancement avancement = new Avancement();
+        avancement.setDescription("x");
+        avancement.setPourcentage(10);
+        avancementService.declarer(stage.getId(), etudiant.getId(), avancement, etape.getId());
+        Reunion nouvelleReunion = new Reunion();
+        nouvelleReunion.setDateReunion(LocalDateTime.now());
+        Reunion reunion = reunionService.planifier(stage.getId(), encadrant.getId(), nouvelleReunion);
+        Observation observation = new Observation();
+        observation.setContenu("obs");
+        observationService.ajouter(stage.getId(), encadrant.getId(), observation, reunion.getId());
 
         etapeService.delete(etape.getId());
         reunionService.delete(reunion.getId(), encadrant.getId());

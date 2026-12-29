@@ -1,6 +1,5 @@
 package tn.iit.gestionstages.service.impl;
 
-import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import tn.iit.gestionstages.entity.EtapeStage;
@@ -21,7 +20,6 @@ import java.util.EnumSet;
 import java.util.List;
 
 @Service
-@RequiredArgsConstructor
 @Transactional(readOnly = true)
 public class EtapeStageServiceImpl implements EtapeStageService {
 
@@ -44,6 +42,18 @@ public class EtapeStageServiceImpl implements EtapeStageService {
     private final AvancementRepository avancementRepository;
     private final LivrableRepository livrableRepository;
     private final StageAccessChecker accessChecker;
+
+    public EtapeStageServiceImpl(EtapeStageRepository etapeRepository,
+                                 StageRepository stageRepository,
+                                 AvancementRepository avancementRepository,
+                                 LivrableRepository livrableRepository,
+                                 StageAccessChecker accessChecker) {
+        this.etapeRepository = etapeRepository;
+        this.stageRepository = stageRepository;
+        this.avancementRepository = avancementRepository;
+        this.livrableRepository = livrableRepository;
+        this.accessChecker = accessChecker;
+    }
 
     @Override
     public List<EtapeStage> findByStage(Long stageId) {
@@ -88,11 +98,11 @@ public class EtapeStageServiceImpl implements EtapeStageService {
         }
         int ordre = 1;
         for (String[] modele : ETAPES_PAR_DEFAUT) {
-            stage.ajouterEtape(EtapeStage.builder()
-                    .titre(modele[0])
-                    .description(modele[1])
-                    .ordre(ordre++)
-                    .build());
+            EtapeStage etape = new EtapeStage();
+            etape.setTitre(modele[0]);
+            etape.setDescription(modele[1]);
+            etape.setOrdre(ordre++);
+            stage.ajouterEtape(etape);
         }
         stageRepository.flush();
         return findByStage(stageId);

@@ -8,10 +8,6 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
-import lombok.experimental.SuperBuilder;
 
 /**
  * Etudiant stagiaire. L'encadrant (enseignant) lui est affecte par l'administrateur.
@@ -19,10 +15,6 @@ import lombok.experimental.SuperBuilder;
  */
 @Entity
 @Table(name = "etudiants")
-@Getter
-@Setter
-@NoArgsConstructor
-@SuperBuilder
 public class Etudiant extends Personne {
 
     @NotBlank
@@ -41,4 +33,36 @@ public class Etudiant extends Personne {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "encadrant_id")
     private Enseignant encadrant;
+
+    public String getMatricule() {
+        return matricule;
+    }
+
+    public void setMatricule(String matricule) {
+        this.matricule = matricule;
+    }
+
+    public String getFiliere() {
+        return filiere;
+    }
+
+    public void setFiliere(String filiere) {
+        this.filiere = filiere;
+    }
+
+    public String getNiveau() {
+        return niveau;
+    }
+
+    public void setNiveau(String niveau) {
+        this.niveau = niveau;
+    }
+
+    public Enseignant getEncadrant() {
+        return encadrant;
+    }
+
+    public void setEncadrant(Enseignant encadrant) {
+        this.encadrant = encadrant;
+    }
 }

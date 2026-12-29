@@ -6,11 +6,6 @@ import jakarta.persistence.OneToMany;
 import jakarta.persistence.OrderBy;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.Size;
-import lombok.Builder;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
-import lombok.experimental.SuperBuilder;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -20,10 +15,6 @@ import java.util.List;
  */
 @Entity
 @Table(name = "enseignants")
-@Getter
-@Setter
-@NoArgsConstructor
-@SuperBuilder
 public class Enseignant extends Personne {
 
     @Size(max = 50)
@@ -40,6 +31,37 @@ public class Enseignant extends Personne {
 
     @OneToMany(mappedBy = "encadrant")
     @OrderBy("nom ASC")
-    @Builder.Default
     private List<Etudiant> etudiants = new ArrayList<>();
+
+    public String getGrade() {
+        return grade;
+    }
+
+    public void setGrade(String grade) {
+        this.grade = grade;
+    }
+
+    public String getDepartement() {
+        return departement;
+    }
+
+    public void setDepartement(String departement) {
+        this.departement = departement;
+    }
+
+    public String getSpecialite() {
+        return specialite;
+    }
+
+    public void setSpecialite(String specialite) {
+        this.specialite = specialite;
+    }
+
+    public List<Etudiant> getEtudiants() {
+        return etudiants;
+    }
+
+    public void setEtudiants(List<Etudiant> etudiants) {
+        this.etudiants = etudiants;
+    }
 }

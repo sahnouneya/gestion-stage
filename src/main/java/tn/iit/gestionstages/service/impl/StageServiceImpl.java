@@ -1,6 +1,5 @@
 package tn.iit.gestionstages.service.impl;
 
-import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import tn.iit.gestionstages.entity.Entreprise;
@@ -19,13 +18,20 @@ import java.util.List;
 import java.util.Optional;
 
 @Service
-@RequiredArgsConstructor
 @Transactional(readOnly = true)
 public class StageServiceImpl implements StageService {
 
     private final StageRepository stageRepository;
     private final EtudiantRepository etudiantRepository;
     private final EntrepriseRepository entrepriseRepository;
+
+    public StageServiceImpl(StageRepository stageRepository,
+                            EtudiantRepository etudiantRepository,
+                            EntrepriseRepository entrepriseRepository) {
+        this.stageRepository = stageRepository;
+        this.etudiantRepository = etudiantRepository;
+        this.entrepriseRepository = entrepriseRepository;
+    }
 
     @Override
     public List<Stage> findAll() {

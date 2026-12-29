@@ -1,6 +1,5 @@
 package tn.iit.gestionstages.security;
 
-import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.stereotype.Component;
@@ -12,12 +11,17 @@ import tn.iit.gestionstages.service.StageService;
 
 /** Règles « qui peut voir quoi », utilisées dans @PreAuthorize. */
 @Component("acces")
-@RequiredArgsConstructor
 public class Acces {
 
     private final StageService stages;
     private final EtapeStageService etapes;
     private final EtudiantService etudiants;
+
+    public Acces(StageService stages, EtapeStageService etapes, EtudiantService etudiants) {
+        this.stages = stages;
+        this.etapes = etapes;
+        this.etudiants = etudiants;
+    }
 
     public boolean enseignant(Long id) {
         return est(Role.ENSEIGNANT, id);
