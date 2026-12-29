@@ -12,27 +12,27 @@
 
 <body>
 <header th:replace="~{fragments :: navbar}"></header>
-
-<h1>Bienvenue dans notre application</h1>
-
-<p>Gestion des stages et suivi des étudiants</p>
-
-<a th:href="@{/admin/dashboard}">
-    Espace administrateur
-</a>
-
-<br>
-
-<a th:href="@{/enseignant/dashboard}">
-    Espace enseignant
-</a>
-
-<br>
-
-<a th:href="@{/etudiant/dashboard}">
-    Espace étudiant
-</a>
-
+<div class="container">
+    <h1>Gestion des stages</h1>
+    <p>Suivi des stages et du parcours des étudiants</p>
+    <div class="menu">
+        <div class="card" th:if="${role == 'ADMIN'}">
+            <h2>Espace administrateur</h2>
+            <p>Étudiants, enseignants, entreprises, demandes et statistiques.</p>
+            <a th:href="@{/admin/dashboard}">Ouvrir</a>
+        </div>
+        <div class="card" th:if="${role == 'ENSEIGNANT'}">
+            <h2>Espace enseignant</h2>
+            <p>Étudiants encadrés, réunions, observations et étapes.</p>
+            <a th:href="@{/enseignant/dashboard}">Ouvrir</a>
+        </div>
+        <div class="card" th:if="${role == 'ETUDIANT'}">
+            <h2>Espace étudiant</h2>
+            <p>Stage, avancement, livrables et retours de l’encadrant.</p>
+            <a th:href="@{/etudiant/dashboard}">Ouvrir</a>
+        </div>
+    </div>
+</div>
 <footer th:replace="~{fragments :: pied}"></footer>
 </body>
 </html>

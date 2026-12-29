@@ -10,9 +10,9 @@ import java.util.Set;
 public enum StatutStage {
     EN_ATTENTE("En attente"),
     EN_COURS("En cours"),
-    TERMINE("Termine"),
-    VALIDE("Valide"),
-    ANNULE("Annule");
+    TERMINE("Terminé"),
+    VALIDE("Validé"),
+    ANNULE("Annulé");
 
     private final String libelle;
 

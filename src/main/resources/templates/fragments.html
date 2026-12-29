@@ -2,7 +2,7 @@
 <html lang="fr" xmlns:th="http://www.thymeleaf.org">
 <body>
 <header th:fragment="navbar" class="navbar">
-    <img th:src="@{/logo-iit.png}" alt="IIT, Institut International de Technologie">
+    <a class="marque" th:href="@{/}"><img th:src="@{/logo-iit.png}" alt="IIT, Institut International de Technologie"><b>Gestion des stages</b></a>
     <nav th:if="${role != null}">
         <th:block th:if="${role == 'ADMIN'}">
             <a th:href="@{/admin/dashboard}">Tableau de bord</a>
@@ -12,7 +12,6 @@
             <a th:href="@{/admin/entreprises}">Entreprises</a>
             <a th:href="@{/admin/demandes}">Demandes</a>
             <a th:href="@{/admin/stages}">Stages</a>
-            <a th:href="@{/admin/affecter-stage}">Affecter un stage</a>
             <a th:href="@{/admin/statistiques}">Statistiques</a>
             <a th:href="@{/admin/comptes}">Mots de passe</a>
         </th:block>

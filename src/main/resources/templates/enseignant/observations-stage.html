@@ -29,11 +29,6 @@
             <span th:text="${stage.etudiant.nom + ' ' + stage.etudiant.prenom}"></span>
         </p>
 
-        <p>
-            <strong>Enseignant ID :</strong>
-            <span th:text="${enseignantId}"></span>
-        </p>
-
     </div>
 
     <!-- Message de succès -->
@@ -52,7 +47,7 @@
     <a class="btn btn-add"
        th:href="@{/enseignant/observations/ajouter
        (stageId=${stage.id})}">
-        + Ajouter une observation
+        Ajouter une observation
     </a>
 
     <!-- Tableau des observations -->
@@ -118,15 +113,14 @@
                     <!-- Supprimer -->
                     <form th:action="@{/enseignant/observations/supprimer/{id}
                           (id=${observation.id})}"
-                          method="post"
-                          onsubmit="return confirm('Voulez-vous vraiment supprimer cette observation ?');">
+                          method="post">
 <input type="hidden" name="_csrf" th:value="${csrf}">
 
                         <input type="hidden"
                                name="enseignantId"
                                th:value="${enseignantId}">
 
-                        <button type="submit" class="btn btn-delete">
+                        <button type="submit" class="btn btn-delete" data-confirm="Voulez-vous vraiment supprimer cette observation ?">
                             Supprimer
                         </button>
 

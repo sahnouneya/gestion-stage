@@ -1,9 +1,9 @@
 package tn.iit.gestionstages.entity.enums;
 
 public enum StatutReunion {
-    PLANIFIEE("Planifiee"),
-    REALISEE("Realisee"),
-    ANNULEE("Annulee");
+    PLANIFIEE("Planifiée"),
+    REALISEE("Réalisée"),
+    ANNULEE("Annulée");
 
     private final String libelle;
 

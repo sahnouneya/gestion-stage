@@ -82,14 +82,14 @@
         <tbody>
 
         <tr th:each="avancement : ${avancements}">
-            <td th:text="${avancement.dateCreation}"></td>
+            <td th:text="${#temporals.format(avancement.dateDeclaration, 'dd/MM/yyyy HH:mm')}"></td>
             <td th:text="${avancement.description}"></td>
             <td th:text="${avancement.etape != null ? avancement.etape.titre : 'Non précisée'}"></td>
             <td th:text="${avancement.pourcentage} + ' %'"></td>
         </tr>
 
         <tr th:if="${#lists.isEmpty(avancements)}">
-            <td colspan="3" class="empty">
+            <td colspan="4" class="empty">
                 Aucun avancement déclaré pour le moment.
             </td>
         </tr>

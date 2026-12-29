@@ -54,23 +54,50 @@ export const roleRequis = (role: Session['role']): CanActivateFn => () =>
     <div class="accueil">
     <section class="carte connexion">
       <h2>Connexion</h2>
-      <label>Email <input type="email" autocomplete="username" [(ngModel)]="email"></label>
-      <label>Mot de passe <input type="password" autocomplete="current-password" [(ngModel)]="motDePasse" (keyup.enter)="connecter()"></label>
-      <button (click)="connecter()">Se connecter</button>
-      <p class="erreur" role="alert">{{ erreur() }}</p>
+      <p class="intro">Accédez à votre espace étudiant, encadrant ou responsable de stages.</p>
+      <form (ngSubmit)="connecter()">
+        <label for="email">Email</label>
+        <div class="champ"><svg class="ico" aria-hidden="true"><use href="icones.svg#courriel" /></svg>
+          <input id="email" name="email" type="email" required autocomplete="username" placeholder="prenom.nom@iit.tn" [(ngModel)]="email"></div>
+        <div class="ligne"><label for="motDePasse">Mot de passe</label>
+          <button type="button" class="lien" (click)="aide.set(true)">Mot de passe oublié ?</button></div>
+        <div class="champ"><svg class="ico" aria-hidden="true"><use href="icones.svg#cadenas" /></svg>
+          <input id="motDePasse" name="motDePasse" [type]="visible() ? 'text' : 'password'" required autocomplete="current-password" placeholder="••••••••" [(ngModel)]="motDePasse">
+          <button type="button" class="voir" aria-label="Afficher le mot de passe" [attr.aria-pressed]="visible()" (click)="visible.set(!visible())">
+            <svg class="ico" aria-hidden="true"><use [attr.href]="visible() ? 'icones.svg#oeil-barre' : 'icones.svg#oeil'" /></svg></button></div>
+        <p class="erreur" role="alert">{{ erreur() }}</p>
+        <button type="submit" [disabled]="envoi()"><svg class="ico" aria-hidden="true"><use href="icones.svg#entree" /></svg> {{ envoi() ? 'Connexion…' : 'Se connecter' }}</button>
+      </form>
+      <div class="ligne assistance"><span>Problème d’accès ?</span>
+        <button type="button" class="lien" (click)="aide.set(true)">Contacter la scolarité</button></div>
+      <p class="aide" role="status">{{ aide() ? 'Adressez-vous au service de la scolarité : un administrateur définira un nouveau mot de passe pour votre compte.' : '' }}</p>
     </section>
-
+    <section class="vitrine">
+      <img src="batiment.svg" alt="">
+      <span class="etiquette"><svg class="ico" aria-hidden="true"><use href="icones.svg#valide" /></svg> Portail PFE &amp; Stages</span>
+      <h2>Suivi des stages et du parcours étudiant</h2>
+      <p>Centralisez vos conventions, échanges avec votre encadrant académique et évaluations de fin de stage.</p>
+      <dl>
+        <div><dt>Conventions</dt><dd>Dépôt et validation administrative</dd></div>
+        <div><dt>Encadrement</dt><dd>Suivi régulier avec votre tuteur IIT</dd></div>
+        <div><dt>Soutenances</dt><dd>Planification et notes finales</dd></div>
+      </dl>
+    </section>
     </div>`
 })
 export class Connexion {
   private http = inject(HttpClient);
   private auth = inject(Auth);
   email = ''; motDePasse = '';
-  erreur = signal('');
+  erreur = signal(''); visible = signal(false); aide = signal(false); envoi = signal(false);
 
   connecter() {
+    if (this.envoi()) return;
+    if (!this.email || !this.motDePasse) { this.erreur.set('Saisissez votre email et votre mot de passe.'); return; }
     this.erreur.set('');
-    this.http.post<Session>('/auth/login', { email: this.email, motDePasse: this.motDePasse }).subscribe({
+    this.envoi.set(true);
+    this.http.post<Session>('/auth/login', { email: this.email, motDePasse: this.motDePasse }).pipe(
+      finalize(() => this.envoi.set(false))).subscribe({
       next: s => this.auth.ouvrir(s),
       error: (e: HttpErrorResponse) => this.erreur.set(e.error?.message ?? 'Serveur injoignable')
     });

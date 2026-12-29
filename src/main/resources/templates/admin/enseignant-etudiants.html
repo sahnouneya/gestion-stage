@@ -10,6 +10,7 @@
 
 <body>
 <header th:replace="~{fragments :: navbar}"></header>
+<div class="container">
 
 <h1>Étudiants affectés à l'enseignant</h1>
 
@@ -51,12 +52,11 @@
     </tbody>
 </table>
 
-<br>
-
 <a th:href="@{/admin/enseignants}" class="btn">
     Retour à la liste des enseignants
 </a>
 
+</div>
 <footer th:replace="~{fragments :: pied}"></footer>
 </body>
 </html>

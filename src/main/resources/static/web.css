@@ -1,24 +1,51 @@
-:root { --bleu: #15438a; --or: #f5bd0c; --fond: #f4f6fa; --trait: #dce2ee; --doux: #5b6780; }
+/* Même charte que le frontend Angular : marine et or du logo IIT. */
+:root { --bleu: #002355; --lien: #14509a; --or: #fdb92e; --texte: #1b2638; --doux: #586377; --trait: #dde2ea; --bord: #c3cbd8; --fond: #f7f8fb; --rouge: #a8201a; }
 * { box-sizing: border-box; }
-body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--fond); color: #1a2438; font: 15px/1.55 "Segoe UI", system-ui, sans-serif; }
-.navbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 24px; background: #fff; border-bottom: 4px solid var(--or); }
-.navbar img { height: 58px; }
-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; }
-nav a { color: var(--bleu); font-weight: 600; text-decoration: none; }
-nav a:hover { text-decoration: underline; }
-.navbar .alerte, .navbar .succes { width: 100%; margin: 0; padding: 8px 12px; border-radius: 6px; }
-.alerte { background: #fdecea; color: #8f1d14; } .succes { background: #e8f5ec; color: #14532d; }
-.container { flex: 1; overflow-x: auto; width: 100%; max-width: 1500px; margin: 0 auto; padding: 24px 20px; }
-h1, h2, h3 { color: var(--bleu); }
-.menu { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
-.card, .container > form { background: #fff; border: 1px solid var(--trait); border-top: 3px solid var(--or); border-radius: 10px; padding: 20px; margin-bottom: 18px; }
-table { width: 100%; border-collapse: collapse; background: #fff; }
-th, td { padding: 10px; border: 1px solid var(--trait); text-align: left; }
-th { background: var(--bleu); color: #fff; }
-input, select, textarea { font: inherit; padding: 8px 11px; margin: 4px 6px 8px 0; border: 1px solid var(--trait); border-radius: 6px; max-width: 100%; }
-button, .card a, .btn { display: inline-block; font: inherit; font-weight: 600; color: #fff; background: var(--bleu); border: 0; border-radius: 6px; padding: 8px 16px; margin: 3px; cursor: pointer; text-decoration: none; }
-td form { display: inline; }
-.connexion { max-width: 420px; margin: 40px auto !important; }
-.connexion label, .connexion input, .connexion select { display: block; width: 100%; }
-:focus-visible { outline: 3px solid var(--or); outline-offset: 2px; }
-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding: 18px 24px; background: var(--bleu); color: #fff; border-top: 4px solid var(--or); }
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--fond); color: var(--texte); font: 15px/1.5 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+a { color: var(--lien); text-underline-offset: 3px; } :focus-visible { outline: 3px solid var(--or); outline-offset: 2px; }
+h1, h2, h3 { margin: 0; color: var(--bleu); line-height: 1.25; } h1, .container > h2:first-child { font-size: 1.7rem; } h2 { font-size: 1.25rem; } h3 { font-size: 1.05rem; }
+p { margin: 0; }
+
+.navbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; padding: 8px max(20px, calc(50% - 650px)); background: #fff; border-bottom: 3px solid var(--or); }
+.marque { display: flex; align-items: center; gap: 12px; color: var(--bleu); font-size: 1.05rem; text-decoration: none; white-space: nowrap; } .navbar img { height: 46px; }
+nav { flex: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; } nav form { margin-left: auto; }
+nav a { padding: 6px 0; color: var(--doux); font-size: .93rem; font-weight: 600; text-decoration: none; } nav a:hover { color: var(--bleu); box-shadow: 0 2px var(--or); }
+.navbar .alerte, .navbar .succes { width: 100%; }
+.alerte, .error, .succes, .message { padding: 11px 16px; border: 1px solid #e9c3c0; border-radius: 7px; background: #fdf3f2; color: var(--rouge); }
+.succes, .message { border-color: #bfdccb; background: #f1f9f4; color: #1d5c3a; }
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; padding: 18px max(20px, calc(50% - 650px)); background: var(--bleu); color: #fff; font-size: .87rem; }
+
+.container { flex: 1; width: 100%; max-width: 1340px; margin: 0 auto; padding: 32px 20px 48px; overflow-x: auto; }
+.container > * + * { margin-top: 18px; } .container > :is(h1, h2) + p { margin-top: 4px; color: var(--doux); } .container > * + :is(h2, h3) { margin-top: 34px; }
+.container > hr { height: 0; margin-top: 34px; border: 0; border-top: 1px solid var(--trait); }
+.menu { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; }
+.card, .container > form:not([method=get]), .info, .observation, .progress-container { padding: 22px 24px; border: 1px solid var(--trait); border-radius: 9px; background: #fff; }
+.menu .card { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; } .menu p { flex: 1; color: var(--doux); }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); border: 1px solid var(--trait); border-radius: 9px; background: #fff; }
+.cards .card { padding: 16px 20px; border: 0; background: none; } .cards h3 { color: var(--doux); font-size: .9rem; font-weight: 400; } .number { color: var(--bleu); font-size: 1.85rem; font-weight: 700; line-height: 1.3; }
+.info { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px 28px; } .item strong { display: block; color: var(--doux); font-size: .88rem; font-weight: 400; } .item span { font-weight: 600; }
+.observation p + p { margin-top: 6px; } .observation :is(.type, .date) { color: var(--doux); font-size: .9rem; }
+progress { appearance: none; display: block; width: 100%; height: 8px; margin-top: 10px; border: 0; border-radius: 4px; overflow: hidden; background: #dfe4ed; }
+progress::-webkit-progress-bar { background: #dfe4ed; } progress::-webkit-progress-value { background: var(--bleu); } progress::-moz-progress-bar { background: var(--bleu); }
+
+/* Formulaires : une colonne lisible ; recherche et filtres sur une ligne */
+input, select, textarea { min-height: 40px; padding: 7px 12px; border: 1px solid var(--bord); border-radius: 7px; background: #fff; color: var(--texte); font: inherit; max-width: 100%; }
+.container > form:not([method=get]) { max-width: 640px; } .container > form:not([method=get]) :is(input, select, textarea) { display: block; width: 100%; margin: 5px 0 16px; }
+label { font-size: .92rem; font-weight: 600; } .required { color: var(--rouge); }
+.container > form[method=get], .filters, .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; } form[method=get] input { width: 300px; }
+form :is(h3, hr) { margin: 10px 0 16px; } form hr { border: 0; border-top: 1px solid var(--trait); }
+
+/* Boutons : plein pour l'action principale, contour pour le reste */
+button, .btn, .menu .card a { display: inline-block; padding: 8px 16px; border: 1px solid var(--bleu); border-radius: 7px; background: var(--bleu); color: #fff; font: inherit; font-size: .92rem; font-weight: 600; text-decoration: none; cursor: pointer; white-space: nowrap; }
+button:hover, .btn:hover { background: #0d3a78; }
+:is(nav, .menu, td, .filters, form[method=get]) :is(button, .btn, .card a), .btn:is(.back, .btn-back, .cancel) { border-color: var(--bord); background: #fff; color: var(--bleu); }
+:is(nav, .menu, td, .filters, form[method=get]) :is(button, .btn, .card a):hover, .btn:is(.back, .btn-back, .cancel):hover { border-color: var(--bleu); }
+td :is(button, .btn) { padding: 5px 12px; font-size: .88rem; } .container td .btn:is(.delete, .btn-delete, .remove, .cancel) { color: var(--rouge); }
+form > a:not(.btn) { margin-left: 12px; } .retour, .back:not(.btn) { display: inline-block; }
+
+table { width: 100%; border: 1px solid var(--trait); border-spacing: 0; border-radius: 9px; background: #fff; font-size: .92rem; }
+th, td { padding: 11px 14px; border-top: 1px solid var(--trait); text-align: left; } th { border: 0; color: var(--doux); font-size: .87rem; font-weight: 500; white-space: nowrap; }
+tr:hover td { background: #fafbfd; } .empty { color: var(--doux); }
+td form { display: flex; flex-wrap: wrap; gap: 6px; } td > * + form, td form + form, td .actions form { margin-top: 6px; } td .actions form { margin: 0; } td textarea { width: 100%; min-width: 180px; } td select { max-width: 200px; }
+.connexion { width: 100%; max-width: 420px !important; margin: 40px auto; padding: 30px; } .connexion h1 { margin-bottom: 20px; } .connexion button { width: 100%; min-height: 42px; }
+.container > a { display: inline-block; margin-right: 14px; }

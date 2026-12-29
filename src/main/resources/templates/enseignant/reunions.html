@@ -15,11 +15,6 @@
 
     <h1>Gestion des réunions de suivi</h1>
 
-    <p>
-        Espace enseignant - Identifiant :
-        <strong th:text="${enseignantId}"></strong>
-    </p>
-
     <!-- Messages de confirmation -->
     <p class="message"
        th:if="${message}"
@@ -31,8 +26,8 @@
        th:text="${error}">
     </p>
 
-    <a th:href="@{/enseignant/reunions/ajouter}">
-        + Planifier une réunion
+    <a class="btn" th:href="@{/enseignant/reunions/ajouter}">
+        Planifier une réunion
     </a>
 
     <div class="summary">
@@ -154,10 +149,8 @@
         </tbody>
     </table>
 
-    <br>
-
     <a th:href="@{/enseignant/dashboard}">
-        ← Retour au tableau de bord
+        Retour au tableau de bord
     </a>
 
 </div>

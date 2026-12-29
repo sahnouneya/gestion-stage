@@ -11,6 +11,7 @@
 
 <body>
 <header th:replace="~{fragments :: navbar}"></header>
+<div class="container">
 
 <h1>Gestion des étudiants</h1>
 
@@ -25,11 +26,10 @@
      th:text="${error}">
 </div>
 
-<br><br>
 
 <!-- Ajouter un étudiant -->
 <a th:href="@{/admin/etudiants/ajouter}" class="btn add">
-    + Ajouter un étudiant
+    Ajouter un étudiant
 </a>
 
 <!-- Recherche -->
@@ -199,6 +199,7 @@
 
 </table>
 
+</div>
 <footer th:replace="~{fragments :: pied}"></footer>
 </body>
 </html>

@@ -11,6 +11,7 @@
 
 <body>
 <header th:replace="~{fragments :: navbar}"></header>
+<div class="container">
 
 <h1>Gestion des entreprises d'accueil</h1>
 
@@ -22,10 +23,9 @@
 <div th:if="${error}" class="error"
      th:text="${error}"></div>
 
-<br><br>
 
 <a th:href="@{/admin/entreprises/ajouter}" class="btn add">
-    + Ajouter une entreprise
+    Ajouter une entreprise
 </a>
 
 <form th:action="@{/admin/entreprises}"
@@ -109,6 +109,7 @@
     </tbody>
 </table>
 
+</div>
 <footer th:replace="~{fragments :: pied}"></footer>
 </body>
 </html>

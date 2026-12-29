@@ -39,12 +39,12 @@
 
         <div class="item">
             <strong>Date de début</strong>
-            <span th:text="${stage.dateDebut}"></span>
+            <span th:text="${#temporals.format(stage.dateDebut, 'dd/MM/yyyy')}"></span>
         </div>
 
         <div class="item">
             <strong>Date de fin</strong>
-            <span th:text="${stage.dateFin}"></span>
+            <span th:text="${#temporals.format(stage.dateFin, 'dd/MM/yyyy')}"></span>
         </div>
 
         <div class="item">
@@ -61,11 +61,7 @@
             <span th:text="${stage.tauxAvancement}"></span> %
         </p>
 
-        <div class="progress-bar">
-            <div class="progress"
-                 th:style="'width:' + ${stage.tauxAvancement} + '%'">
-            </div>
-        </div>
+        <progress max="100" th:value="${stage.tauxAvancement}"></progress>
     </div>
 
     <a th:href="@{/etudiant/dashboard}" class="back">

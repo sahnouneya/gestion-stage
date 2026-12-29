@@ -1,11 +1,11 @@
 package tn.iit.gestionstages.entity.enums;
 
 public enum StatutEtape {
-    A_FAIRE("A faire"),
+    A_FAIRE("À faire"),
     EN_COURS("En cours"),
-    SOUMISE("Soumise a validation"),
-    VALIDEE("Validee"),
-    REJETEE("Rejetee");
+    SOUMISE("Soumise à validation"),
+    VALIDEE("Validée"),
+    REJETEE("Rejetée");
 
     private final String libelle;
 

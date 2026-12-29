@@ -27,7 +27,7 @@
 
             <option th:each="s : ${statuts}"
                     th:value="${s}"
-                    th:text="${s}"
+                    th:text="${s.libelle}"
                     th:selected="${s == statutSelectionne}">
             </option>
         </select>
@@ -72,11 +72,11 @@
                 stage.encadrant.prenom + ' ' + stage.encadrant.nom :
                 'Non affecté'}"></td>
 
-            <td th:text="${stage.dateDebut}"></td>
+            <td th:text="${#temporals.format(stage.dateDebut, 'dd/MM/yyyy')}"></td>
 
-            <td th:text="${stage.dateFin}"></td>
+            <td th:text="${#temporals.format(stage.dateFin, 'dd/MM/yyyy')}"></td>
 
-            <td th:text="${stage.statut}"></td>
+            <td th:text="${stage.statut.libelle}"></td>
         </tr>
 
         <tr th:if="${#lists.isEmpty(stages)}">
@@ -87,8 +87,6 @@
 
         </tbody>
     </table>
-
-    <br>
 
     <a href="/admin/dashboard">Retour au tableau de bord</a>
 

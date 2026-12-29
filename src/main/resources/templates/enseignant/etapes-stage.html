@@ -1,3 +1,20 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Étapes du stage</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" th:href="@{/web.css}">
+    <script th:src="@{/confirm.js}" defer></script>
+</head>
+
+<body>
+<header th:replace="~{fragments :: navbar}"></header>
+
+<div class="container">
+
+    <h1>Étapes du stage</h1>
+    <p><span th:text="${stage.etudiant.nomComplet}"></span>, <span th:text="${stage.sujet}"></span></p>
 
 <table>
     <thead>
@@ -17,7 +34,7 @@
         <td th:text="${etape.ordre}"></td>
         <td th:text="${etape.titre}"></td>
         <td th:text="${etape.description}"></td>
-        <td th:text="${etape.dateLimite}"></td>
+        <td th:text="${etape.dateLimite == null ? '' : #temporals.format(etape.dateLimite, 'dd/MM/yyyy')}"></td>
         <td th:text="${etape.statut.libelle}"></td>
         <td th:text="${etape.commentaireValidation}"></td>
 
@@ -69,3 +86,11 @@
     </tr>
     </tbody>
 </table>
+
+    <a class="back" th:href="@{/enseignant/etapes}">Retour aux stages</a>
+
+</div>
+
+<footer th:replace="~{fragments :: pied}"></footer>
+</body>
+</html>

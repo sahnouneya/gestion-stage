@@ -15,11 +15,6 @@
 
     <h1>Gestion des observations</h1>
 
-    <p>
-        Espace enseignant - Identifiant :
-        <strong th:text="${enseignantId}"></strong>
-    </p>
-
     <h2>Mes stages encadrés</h2>
 
     <div th:each="stage : ${stages}" class="stage">
@@ -48,10 +43,8 @@
         Aucun stage ne vous est affecté pour le moment.
     </p>
 
-    <br>
-
     <a th:href="@{/enseignant/dashboard}">
-        ← Retour au tableau de bord
+        Retour au tableau de bord
     </a>
 
 </div>

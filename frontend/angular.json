@@ -1,7 +1,7 @@
 { "version": 1, "projects": { "frontend": { "projectType": "application", "root": "", "sourceRoot": "src",
   "architect": {
     "build": { "builder": "@angular/build:application", "options": { "browser": "src/main.ts", "index": "src/index.html",
-      "tsConfig": "tsconfig.json", "polyfills": ["zone.js"], "assets": [{ "glob": "**/*", "input": "public" }], "styles": ["src/styles.css"], "optimization": { "styles": { "inlineCritical": false } } } },
+      "tsConfig": "tsconfig.json", "polyfills": ["zone.js"], "assets": [{ "glob": "**/*", "input": "public" }], "styles": ["node_modules/@fontsource-variable/instrument-sans/index.css", "node_modules/@fontsource-variable/red-hat-display/index.css", "src/styles.css"], "optimization": { "styles": { "inlineCritical": false } } } },
     "serve": { "builder": "@angular/build:dev-server", "options": { "buildTarget": "frontend:build", "proxyConfig": "proxy.conf.json", "headers": { "Content-Security-Policy": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'", "X-Content-Type-Options": "nosniff" } } }
   }
 }

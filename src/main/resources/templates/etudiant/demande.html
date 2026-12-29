@@ -28,7 +28,7 @@
         <tr><th>Sujet</th><th>Organisme</th><th>Période</th><th>Statut</th><th>Motif</th></tr>
         <tr th:each="d : ${demandes}">
             <td th:text="${d.sujet}"></td><td th:text="${d.entreprise.raisonSociale}"></td>
-            <td th:text="${d.dateDebut + ' au ' + d.dateFin}"></td><td th:text="${d.statut}"></td><td th:text="${d.motifRefus}"></td>
+            <td th:text="${#temporals.format(d.dateDebut, 'dd/MM/yyyy') + ' au ' + #temporals.format(d.dateFin, 'dd/MM/yyyy')}"></td><td th:text="${d.statut.name() == 'EN_ATTENTE' ? 'En attente' : (d.statut.name() == 'APPROUVEE' ? 'Approuvée' : 'Refusée')}"></td><td th:text="${d.motifRefus}"></td>
         </tr>
     </table>
 </div>

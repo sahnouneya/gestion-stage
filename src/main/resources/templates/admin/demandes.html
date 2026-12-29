@@ -14,7 +14,7 @@
         <tr><th>Étudiant</th><th>Organisme</th><th>Sujet</th><th>Période</th><th>Statut</th><th>Décision</th></tr>
         <tr th:each="d : ${demandes}">
             <td th:text="${d.etudiant.nomComplet}"></td><td th:text="${d.entreprise.raisonSociale}"></td>
-            <td th:text="${d.sujet}"></td><td th:text="${d.dateDebut + ' au ' + d.dateFin}"></td><td th:text="${d.statut}"></td>
+            <td th:text="${d.sujet}"></td><td th:text="${#temporals.format(d.dateDebut, 'dd/MM/yyyy') + ' au ' + #temporals.format(d.dateFin, 'dd/MM/yyyy')}"></td><td th:text="${d.statut.name() == 'EN_ATTENTE' ? 'En attente' : (d.statut.name() == 'APPROUVEE' ? 'Approuvée' : 'Refusée')}"></td>
             <td><th:block th:if="${d.statut.name() == 'EN_ATTENTE'}">
                 <form method="post" th:action="@{/admin/demandes/{id}/approuver(id=${d.id})}">
                     <input type="hidden" name="_csrf" th:value="${csrf}">

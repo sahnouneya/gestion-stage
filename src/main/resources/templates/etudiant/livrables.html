@@ -90,7 +90,7 @@
                 <a th:href="${livrable.lien}"
                    target="_blank">Consulter</a>
             </td>
-            <td th:text="${livrable.dateDepot}"></td>
+            <td th:text="${#temporals.format(livrable.dateDepot, 'dd/MM/yyyy HH:mm')}"></td>
         </tr>
 
         <tr th:if="${#lists.isEmpty(livrables)}">
