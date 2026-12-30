@@ -10,12 +10,26 @@
 </head>
 
 <body>
-<header th:replace="~{fragments :: navbar}"></header>
+<header th:replace="~{fragments :: navbar('etudiants')}"></header>
 <div class="container">
 
-<h1>Gestion des étudiants</h1>
+<div class="entete">
+    <h1>Étudiants</h1>
+<form th:action="@{/admin/etudiants}" method="get">
 
-<a th:href="@{/admin/dashboard}">Retour au tableau de bord</a>
+    <input type="search"
+           name="motCle"
+           th:value="${motCle}"
+           placeholder="Rechercher par nom ou prénom">
+
+    <button type="submit" class="btn">
+        Rechercher
+    </button>
+</form>
+<a th:href="@{/admin/etudiants/ajouter}" class="btn">
+    Ajouter un étudiant
+</a>
+</div>
 
 <!-- Messages -->
 <div th:if="${message}" class="message"
@@ -26,41 +40,18 @@
      th:text="${error}">
 </div>
 
-
-<!-- Ajouter un étudiant -->
-<a th:href="@{/admin/etudiants/ajouter}" class="btn add">
-    Ajouter un étudiant
-</a>
-
-<!-- Recherche -->
-<form th:action="@{/admin/etudiants}" method="get">
-
-    <input type="text"
-           name="motCle"
-           th:value="${motCle}"
-           placeholder="Rechercher par nom ou prénom">
-
-    <button type="submit" class="btn">
-        Rechercher
-    </button>
-
-    <a th:href="@{/admin/etudiants}" class="btn">
-        Réinitialiser
-    </a>
-</form>
-
 <!-- Filtres -->
 <div class="filters">
 
-    <a th:href="@{/admin/etudiants}" class="btn">
+    <a th:href="@{/admin/etudiants}">
         Tous les étudiants
     </a>
 
-    <a th:href="@{/admin/etudiants/sans-encadrant}" class="btn">
+    <a th:href="@{/admin/etudiants/sans-encadrant}">
         Sans encadrant
     </a>
 
-    <a th:href="@{/admin/etudiants/sans-stage}" class="btn">
+    <a th:href="@{/admin/etudiants/sans-stage}">
         Sans stage
     </a>
 

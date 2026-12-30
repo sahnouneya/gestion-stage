@@ -10,40 +10,40 @@
 </head>
 
 <body>
-<header th:replace="~{fragments :: navbar}"></header>
+<header th:replace="~{fragments :: navbar('enseignants')}"></header>
 <div class="container">
 
-<h1>Formulaire enseignant</h1>
+<h1 th:text="${enseignant.id == null} ? 'Ajouter un enseignant' : 'Modifier un enseignant'"></h1>
 
-<form th:action="${formAction}"
+<form class="fiche" th:action="${formAction}"
       th:object="${enseignant}"
       method="post">
 <input type="hidden" name="_csrf" th:value="${csrf}">
 
-    <label>Nom :</label>
-    <input type="text" th:field="*{nom}" required>
+    <label>Nom
+            <input type="text" th:field="*{nom}" required></label>
 
-    <label>Prénom :</label>
-    <input type="text" th:field="*{prenom}" required>
+    <label>Prénom
+            <input type="text" th:field="*{prenom}" required></label>
 
-    <label>Email :</label>
-    <input type="email" th:field="*{email}" required>
+    <label>Email
+            <input type="email" th:field="*{email}" required></label>
 
-    <label>Téléphone :</label>
-    <input type="text" th:field="*{telephone}">
+    <label>Téléphone
+            <input type="text" th:field="*{telephone}"></label>
 
-    <label>Grade :</label>
-    <input type="text" th:field="*{grade}">
+    <label>Grade
+            <input type="text" th:field="*{grade}"></label>
 
-    <label>Département :</label>
-    <input type="text" th:field="*{departement}">
+    <label>Département
+            <input type="text" th:field="*{departement}"></label>
 
-    <label>Spécialité :</label>
-    <input type="text" th:field="*{specialite}">
+    <label>Spécialité
+            <input type="text" th:field="*{specialite}"></label>
 
-    <button type="submit">Enregistrer</button>
+    <div class="boutons"><button type="submit">Enregistrer</button>
 
-    <a th:href="@{/admin/enseignants}">Annuler</a>
+    <a class="btn back" th:href="@{/admin/enseignants}">Annuler</a></div>
 
 </form>
 

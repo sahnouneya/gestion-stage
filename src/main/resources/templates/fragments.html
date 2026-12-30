@@ -1,45 +1,49 @@
 <!DOCTYPE html>
 <html lang="fr" xmlns:th="http://www.thymeleaf.org">
 <body>
-<header th:fragment="navbar" class="navbar">
-    <a class="marque" th:href="@{/}"><img th:src="@{/logo-iit.png}" alt="IIT, Institut International de Technologie"><b>Gestion des stages</b></a>
-    <nav th:if="${role != null}">
-        <th:block th:if="${role == 'ADMIN'}">
-            <a th:href="@{/admin/dashboard}">Tableau de bord</a>
-            <a th:href="@{/admin/etudiants}">Étudiants</a>
-            <a th:href="@{/admin/enseignants}">Enseignants</a>
-            <a th:href="@{/admin/filieres}">Filières</a>
-            <a th:href="@{/admin/entreprises}">Entreprises</a>
-            <a th:href="@{/admin/demandes}">Demandes</a>
-            <a th:href="@{/admin/stages}">Stages</a>
-            <a th:href="@{/admin/statistiques}">Statistiques</a>
-            <a th:href="@{/admin/comptes}">Mots de passe</a>
-        </th:block>
-        <th:block th:if="${role == 'ENSEIGNANT'}">
-            <a th:href="@{/enseignant/dashboard}">Accueil</a>
-            <a th:href="@{/enseignant/etudiants}">Étudiants</a>
-            <a th:href="@{/enseignant/reunions}">Réunions</a>
-            <a th:href="@{/enseignant/observations}">Observations</a>
-            <a th:href="@{/enseignant/etapes}">Étapes</a>
-        </th:block>
-        <th:block th:if="${role == 'ETUDIANT'}">
-            <a th:href="@{/etudiant/demande}">Demande de stage</a>
-            <a th:href="@{/etudiant/stage}">Mon stage</a>
-            <a th:href="@{/etudiant/avancement}">Avancement</a>
-            <a th:href="@{/etudiant/livrables}">Livrables</a>
-            <a th:href="@{/etudiant/observations}">Observations</a>
-        </th:block>
+<header th:fragment="navbar(actif)" class="navbar">
+    <a class="marque" th:href="@{/}"><img th:src="@{/logo-iit.png}" alt="IIT, Institut International de Technologie"><b><small>IIT · Université Nord Américaine Privée</small>Gestion des stages</b></a>
+    <span class="annee" th:if="${role == null}">2026 / 2027</span>
+    <div class="compte" th:if="${role != null}">
+        <span th:text="${role == 'ADMIN' ? 'Administrateur pédagogique' : (role == 'ENSEIGNANT' ? 'Enseignant encadrant' : 'Étudiant stagiaire')}"></span>
         <form method="post" th:action="@{/deconnexion}">
             <input type="hidden" name="_csrf" th:value="${csrf}">
-            <button type="submit">Se déconnecter</button>
+            <button type="submit" class="btn back">Se déconnecter</button>
         </form>
+    </div>
+    <nav th:if="${role != null}" aria-label="Navigation principale">
+        <th:block th:if="${role == 'ADMIN'}">
+            <a th:href="@{/admin/dashboard}" th:classappend="${actif == 'dashboard'} ? 'actif'">Tableau de bord</a>
+            <a th:href="@{/admin/etudiants}" th:classappend="${actif == 'etudiants'} ? 'actif'">Étudiants</a>
+            <a th:href="@{/admin/enseignants}" th:classappend="${actif == 'enseignants'} ? 'actif'">Enseignants</a>
+            <a th:href="@{/admin/filieres}" th:classappend="${actif == 'filieres'} ? 'actif'">Filières</a>
+            <a th:href="@{/admin/entreprises}" th:classappend="${actif == 'entreprises'} ? 'actif'">Entreprises</a>
+            <a th:href="@{/admin/demandes}" th:classappend="${actif == 'demandes'} ? 'actif'">Demandes</a>
+            <a th:href="@{/admin/stages}" th:classappend="${actif == 'stages'} ? 'actif'">Stages</a>
+            <a th:href="@{/admin/statistiques}" th:classappend="${actif == 'statistiques'} ? 'actif'">Statistiques</a>
+            <a th:href="@{/admin/comptes}" th:classappend="${actif == 'comptes'} ? 'actif'">Mots de passe</a>
+        </th:block>
+        <th:block th:if="${role == 'ENSEIGNANT'}">
+            <a th:href="@{/enseignant/dashboard}" th:classappend="${actif == 'dashboard'} ? 'actif'">Accueil</a>
+            <a th:href="@{/enseignant/etudiants}" th:classappend="${actif == 'etudiants'} ? 'actif'">Étudiants</a>
+            <a th:href="@{/enseignant/reunions}" th:classappend="${actif == 'reunions'} ? 'actif'">Réunions</a>
+            <a th:href="@{/enseignant/observations}" th:classappend="${actif == 'observations'} ? 'actif'">Observations</a>
+            <a th:href="@{/enseignant/etapes}" th:classappend="${actif == 'etapes'} ? 'actif'">Étapes</a>
+        </th:block>
+        <th:block th:if="${role == 'ETUDIANT'}">
+            <a th:href="@{/etudiant/demande}" th:classappend="${actif == 'demande'} ? 'actif'">Demande de stage</a>
+            <a th:href="@{/etudiant/stage}" th:classappend="${actif == 'stage'} ? 'actif'">Mon stage</a>
+            <a th:href="@{/etudiant/avancement}" th:classappend="${actif == 'avancement'} ? 'actif'">Avancement</a>
+            <a th:href="@{/etudiant/livrables}" th:classappend="${actif == 'livrables'} ? 'actif'">Livrables</a>
+            <a th:href="@{/etudiant/observations}" th:classappend="${actif == 'observations'} ? 'actif'">Observations</a>
+        </th:block>
     </nav>
     <p class="alerte" th:if="${erreur}" th:text="${erreur}" role="alert"></p>
     <p class="succes" th:if="${succes}" th:text="${succes}"></p>
 </header>
 <footer th:fragment="pied">
     <b>IIT, Institut International de Technologie</b>
-    <span>Gestion des stages et du suivi des étudiants, 2026/2027</span>
+    <span>Université Nord Américaine Privée. Gestion des stages et du suivi des étudiants, 2026/2027.</span>
 </footer>
 </body>
 </html>

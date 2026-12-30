@@ -1,8 +1,10 @@
-
 package tn.iit.gestionstages.web;
 
 import tn.iit.gestionstages.security.UtilisateurId;
 import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+import tn.iit.gestionstages.exception.ResourceNotFoundException;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -37,6 +39,13 @@ public class EtudiantWebController {
         this.avancementService = avancementService;
         this.livrableService = livrableService;
         this.observationService = observationService;
+    }
+
+    // Pas encore de stage (ou element introuvable) : message au lieu d'une erreur 500
+    @ExceptionHandler(ResourceNotFoundException.class)
+    public String introuvable(ResourceNotFoundException ex, RedirectAttributes flash) {
+        flash.addFlashAttribute("erreur", ex.getMessage());
+        return "redirect:/etudiant/dashboard";
     }
 
     @GetMapping("/etudiant/dashboard")

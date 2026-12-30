@@ -7,15 +7,32 @@
     <link rel="stylesheet" th:href="@{/web.css}">
 </head>
 <body>
-<header th:replace="~{fragments :: navbar}"></header>
+<header th:replace="~{fragments :: navbar('connexion')}"></header>
 <div class="container">
+<div class="accueil">
 <form class="card connexion" method="post" th:action="@{/connexion}">
     <input type="hidden" name="_csrf" th:value="${csrf}">
     <h1>Connexion</h1>
-    <label>Email <input type="email" name="email" required autocomplete="username"></label>
+    <p>Accédez à votre espace étudiant, encadrant ou responsable de stages.</p>
+    <label>Email <input type="email" name="email" required autocomplete="username" placeholder="prenom.nom@iit.tn"></label>
     <label>Mot de passe <input type="password" name="motDePasse" required autocomplete="current-password"></label>
     <button type="submit">Se connecter</button>
+    <details>
+        <summary>Mot de passe oublié ?</summary>
+        <p>Adressez-vous au service de la scolarité : un administrateur définira un nouveau mot de passe pour votre compte.</p>
+    </details>
 </form>
+<section class="vitrine">
+    <span class="etiquette">Portail PFE &amp; Stages</span>
+    <h2>Suivi des stages et du parcours étudiant</h2>
+    <p>Centralisez vos conventions, échanges avec votre encadrant académique et évaluations de fin de stage.</p>
+    <dl>
+        <div><dt>Conventions</dt><dd>Dépôt et validation administrative</dd></div>
+        <div><dt>Encadrement</dt><dd>Suivi régulier avec votre tuteur IIT</dd></div>
+        <div><dt>Soutenances</dt><dd>Planification et notes finales</dd></div>
+    </dl>
+</section>
+</div>
 </div>
 <footer th:replace="~{fragments :: pied}"></footer>
 </body>

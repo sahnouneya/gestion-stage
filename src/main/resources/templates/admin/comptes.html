@@ -7,7 +7,7 @@
     <link rel="stylesheet" th:href="@{/web.css}">
 </head>
 <body>
-<header th:replace="~{fragments :: navbar}"></header>
+<header th:replace="~{fragments :: navbar('comptes')}"></header>
 <div class="container">
 <form class="card connexion" method="post" th:action="@{/admin/comptes}">
     <input type="hidden" name="_csrf" th:value="${csrf}">

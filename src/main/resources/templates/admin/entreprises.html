@@ -10,28 +10,15 @@
 </head>
 
 <body>
-<header th:replace="~{fragments :: navbar}"></header>
+<header th:replace="~{fragments :: navbar('entreprises')}"></header>
 <div class="container">
 
-<h1>Gestion des entreprises d'accueil</h1>
-
-<a th:href="@{/admin/dashboard}">Retour au tableau de bord</a>
-
-<div th:if="${message}" class="message"
-     th:text="${message}"></div>
-
-<div th:if="${error}" class="error"
-     th:text="${error}"></div>
-
-
-<a th:href="@{/admin/entreprises/ajouter}" class="btn add">
-    Ajouter une entreprise
-</a>
-
+<div class="entete">
+    <h1>Entreprises d'accueil</h1>
 <form th:action="@{/admin/entreprises}"
       method="get">
 
-    <input type="text"
+    <input type="search"
            name="motCle"
            th:value="${motCle}"
            placeholder="Raison sociale ou secteur d'activité">
@@ -39,11 +26,17 @@
     <button type="submit" class="btn">
         Rechercher
     </button>
-
-    <a th:href="@{/admin/entreprises}" class="btn">
-        Réinitialiser
-    </a>
 </form>
+<a th:href="@{/admin/entreprises/ajouter}" class="btn">
+    Ajouter une entreprise
+</a>
+</div>
+
+<div th:if="${message}" class="message"
+     th:text="${message}"></div>
+
+<div th:if="${error}" class="error"
+     th:text="${error}"></div>
 
 <table>
     <thead>

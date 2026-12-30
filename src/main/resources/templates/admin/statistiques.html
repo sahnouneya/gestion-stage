@@ -9,12 +9,12 @@
 </head>
 
 <body>
-<header th:replace="~{fragments :: navbar}"></header>
+<header th:replace="~{fragments :: navbar('statistiques')}"></header>
 
 <div class="container">
 
-    <h1>Statistiques des stages</h1>
-    <p>Vue générale des stages enregistrés dans la plateforme.</p>
+    <h1>Statistiques</h1>
+    <p>Répartition des stages par statut</p>
 
     <div class="cards">
 
@@ -50,7 +50,6 @@
 
     </div>
 
-    <a href="/admin/dashboard">Retour au tableau de bord</a>
 
 </div>
 

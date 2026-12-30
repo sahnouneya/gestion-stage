@@ -9,11 +9,12 @@
 </head>
 
 <body>
-<header th:replace="~{fragments :: navbar}"></header>
+<header th:replace="~{fragments :: navbar('reunions')}"></header>
 
 <div class="container">
 
-    <h1>Gestion des réunions de suivi</h1>
+    <div class="entete"><h1>Réunions de suivi</h1>
+    <a class="btn" th:href="@{/enseignant/reunions/ajouter}">Planifier une réunion</a></div>
 
     <!-- Messages de confirmation -->
     <p class="message"
@@ -26,16 +27,10 @@
        th:text="${error}">
     </p>
 
-    <a class="btn" th:href="@{/enseignant/reunions/ajouter}">
-        Planifier une réunion
-    </a>
-
     <div class="summary">
         <strong>Réunions à venir :</strong>
         <span th:text="${#lists.size(reunionsAVenir)}">0</span>
     </div>
-
-    <h2>Liste des réunions</h2>
 
     <table>
         <thead>
@@ -65,7 +60,7 @@
 
             <td th:text="${reunion.ordreDuJour}"></td>
 
-            <td th:text="${reunion.statut.libelle}"></td>
+            <td><span class="statut" th:classappend="${reunion.statut.name()}" th:text="${reunion.statut.libelle}"></span></td>
 
             <td th:text="${reunion.compteRendu != null ? reunion.compteRendu : '-'}"></td>
 
@@ -89,7 +84,7 @@
                            name="enseignantId"
                            th:value="${enseignantId}">
 
-                    <textarea name="compteRendu"
+                    <details><summary>Rédiger le compte rendu</summary><textarea name="compteRendu"
                               placeholder="Saisir le compte rendu..."
                               rows="3"
                               required></textarea>
@@ -98,7 +93,7 @@
                             type="submit"
                             data-confirm="Confirmer la réalisation de cette réunion ?">
                         Marquer comme réalisée
-                    </button>
+                    </button></details>
                 </form>
 
                 <!-- Annuler -->
@@ -149,9 +144,6 @@
         </tbody>
     </table>
 
-    <a th:href="@{/enseignant/dashboard}">
-        Retour au tableau de bord
-    </a>
 
 </div>
 

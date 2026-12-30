@@ -9,30 +9,26 @@
 </head>
 
 <body>
-<header th:replace="~{fragments :: navbar}"></header>
+<header th:replace="~{fragments :: navbar('enseignants')}"></header>
 <div class="container">
 
-<h1>Gestion des enseignants</h1>
-
-<a th:href="@{/admin/dashboard}">Retour au tableau de bord</a>
-
-<div th:if="${message}" class="message" th:text="${message}"></div>
-<div th:if="${error}" class="error" th:text="${error}"></div>
-
-
-<a th:href="@{/admin/enseignants/ajouter}" class="btn">
-    Ajouter un enseignant
-</a>
-
+<div class="entete">
+    <h1>Enseignants</h1>
 <form th:action="@{/admin/enseignants}" method="get">
 
-    <input type="text" name="motCle"
+    <input type="search" name="motCle"
            th:value="${motCle}"
            placeholder="Rechercher par nom ou prénom">
 
     <button type="submit" class="btn">Rechercher</button>
-    <a th:href="@{/admin/enseignants}">Réinitialiser</a>
 </form>
+<a th:href="@{/admin/enseignants/ajouter}" class="btn">
+    Ajouter un enseignant
+</a>
+</div>
+
+<div th:if="${message}" class="message" th:text="${message}"></div>
+<div th:if="${error}" class="error" th:text="${error}"></div>
 
 <table>
     <thead>
@@ -74,7 +70,7 @@
                 </button>
             </form>
 
-            <a th:href="@{/admin/enseignants/{id}/etudiants(id=${enseignant.id})}">
+            <a th:href="@{/admin/enseignants/{id}/etudiants(id=${enseignant.id})}" class="btn">
                 Étudiants affectés
             </a>
         </td>

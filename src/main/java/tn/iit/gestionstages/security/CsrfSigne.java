@@ -46,7 +46,10 @@ public class CsrfSigne {
             protected void doFilterInternal(HttpServletRequest req, HttpServletResponse rep, FilterChain suite)
                     throws ServletException, IOException {
                 boolean lecture = req.getMethod().matches("GET|HEAD|OPTIONS");
-                if (lecture || req.getRequestURI().endsWith("/auth/login") || valide(req)) {
+                // connexion : une ancienne session ne doit pas empecher de se reconnecter
+                boolean connexion = req.getRequestURI().endsWith("/auth/login")
+                        || req.getRequestURI().equals("/connexion");
+                if (lecture || connexion || valide(req)) {
                     suite.doFilter(req, rep);
                 } else {
                     rep.sendError(HttpServletResponse.SC_FORBIDDEN, "Jeton CSRF invalide");

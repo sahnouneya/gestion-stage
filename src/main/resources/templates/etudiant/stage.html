@@ -9,7 +9,7 @@
 </head>
 
 <body>
-<header th:replace="~{fragments :: navbar}"></header>
+<header th:replace="~{fragments :: navbar('stage')}"></header>
 
 <div class="container">
 
@@ -49,7 +49,7 @@
 
         <div class="item">
             <strong>Statut du stage</strong>
-            <span th:text="${stage.statut.libelle}"></span>
+            <span class="statut" th:classappend="${stage.statut.name()}" th:text="${stage.statut.libelle}"></span>
         </div>
 
     </div>
@@ -64,9 +64,6 @@
         <progress max="100" th:value="${stage.tauxAvancement}"></progress>
     </div>
 
-    <a th:href="@{/etudiant/dashboard}" class="back">
-        Retour au tableau de bord
-    </a>
 
 </div>
 

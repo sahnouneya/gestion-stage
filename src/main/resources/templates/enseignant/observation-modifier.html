@@ -9,13 +9,13 @@
 </head>
 
 <body>
-<header th:replace="~{fragments :: navbar}"></header>
+<header th:replace="~{fragments :: navbar('observations')}"></header>
 
 <div class="container">
 
     <h2>Modifier l'observation</h2>
 
-    <form th:action="@{/enseignant/observations/modifier/{id}(id=${observation.id})}"
+    <form class="fiche" th:action="@{/enseignant/observations/modifier/{id}(id=${observation.id})}"
           method="post">
 <input type="hidden" name="_csrf" th:value="${csrf}">
 
@@ -23,28 +23,27 @@
                name="enseignantId"
                th:value="${enseignantId}">
 
-        <label>Type :</label>
-        <select name="type" required>
+        <label>Type
+            <select name="type" required>
             <option th:each="type : ${types}"
                     th:value="${type}"
                     th:text="${type.libelle}"
                     th:selected="${type == observation.type}">
             </option>
-        </select>
+        </select></label>
 
-        <label>Contenu :</label>
-        <textarea name="contenu"
+        <label class="large">Contenu
+            <textarea name="contenu"
                   maxlength="2000"
                   required
-                  th:text="${observation.contenu}"></textarea>
+                  th:text="${observation.contenu}"></textarea></label>
 
-        <button type="submit">Enregistrer les modifications</button>
+        <div class="boutons"><button type="submit">Enregistrer les modifications</button>
 
-        <a class="back"
-           th:href="@{/enseignant/observations/stage/{id}
+        <a class="btn back" th:href="@{/enseignant/observations/stage/{id}
            (id=${observation.stage.id})}">
             Retour
-        </a>
+        </a></div>
 
     </form>
 

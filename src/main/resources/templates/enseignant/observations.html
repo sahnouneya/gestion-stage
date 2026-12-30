@@ -9,27 +9,19 @@
 </head>
 
 <body>
-<header th:replace="~{fragments :: navbar}"></header>
+<header th:replace="~{fragments :: navbar('observations')}"></header>
 
 <div class="container">
 
-    <h1>Gestion des observations</h1>
-
-    <h2>Mes stages encadrés</h2>
+    <h1>Observations</h1>
+    <p>Choisissez un stage pour consulter ou ajouter des observations</p>
 
     <div th:each="stage : ${stages}" class="stage">
 
         <h3 th:text="${stage.sujet}"></h3>
 
-        <p>
-            Étudiant :
-            <strong th:text="${stage.etudiant.nom + ' ' + stage.etudiant.prenom}"></strong>
-        </p>
-
-        <p>
-            Statut du stage :
-            <strong th:text="${stage.statut.libelle}"></strong>
-        </p>
+        <p><strong th:text="${stage.etudiant.nom + ' ' + stage.etudiant.prenom}"></strong></p>
+        <span class="statut" th:classappend="${stage.statut.name()}" th:text="${stage.statut.libelle}"></span>
 
         <a class="btn"
            th:href="@{/enseignant/observations/stage/{id}
@@ -43,9 +35,6 @@
         Aucun stage ne vous est affecté pour le moment.
     </p>
 
-    <a th:href="@{/enseignant/dashboard}">
-        Retour au tableau de bord
-    </a>
 
 </div>
 

@@ -9,7 +9,7 @@
 </head>
 
 <body>
-<header th:replace="~{fragments :: navbar}"></header>
+<header th:replace="~{fragments :: navbar('observations')}"></header>
 
 <div class="container">
 
@@ -27,7 +27,7 @@
         </p>
     </div>
 
-    <form th:action="@{/enseignant/observations/ajouter}"
+    <form class="fiche" th:action="@{/enseignant/observations/ajouter}"
           method="post">
 <input type="hidden" name="_csrf" th:value="${csrf}">
 
@@ -41,11 +41,8 @@
                th:value="${enseignantId}">
 
         <!-- Type -->
-        <label for="type">
-            Type <span class="required">*</span>
-        </label>
-
-        <select id="type"
+        <label for="type">Type <span class="required">*</span>
+            <select id="type"
                 name="type"
                 required>
 
@@ -56,26 +53,20 @@
                     th:text="${type.libelle}">
             </option>
 
-        </select>
+        </select></label>
 
         <!-- Contenu -->
-        <label for="contenu">
-            Contenu de l'observation <span class="required">*</span>
-        </label>
-
-        <textarea id="contenu"
+        <label for="contenu" class="large">Contenu de l'observation <span class="required">*</span>
+            <textarea id="contenu"
                   name="contenu"
                   rows="6"
                   maxlength="2000"
                   placeholder="Saisir votre observation ou recommandation..."
-                  required></textarea>
+                  required></textarea></label>
 
         <!-- Réunion facultative -->
-        <label for="reunionId">
-            Associer à une réunion (facultatif)
-        </label>
-
-        <select id="reunionId" name="reunionId">
+        <label for="reunionId">Associer à une réunion (facultatif)
+            <select id="reunionId" name="reunionId">
 
             <option value="">-- Aucune réunion --</option>
 
@@ -84,17 +75,16 @@
                     th:text="${#temporals.format(reunion.dateReunion, 'dd/MM/yyyy HH:mm')}">
             </option>
 
-        </select>
+        </select></label>
 
         <!-- Boutons -->
-        <button type="submit" class="btn save">
+        <div class="boutons"><button type="submit" class="btn save">
             Enregistrer l'observation
         </button>
 
-        <a class="btn back"
-           th:href="@{/enseignant/observations/stage/{id}(id=${stage.id})}">
+        <a class="btn back" th:href="@{/enseignant/observations/stage/{id}(id=${stage.id})}">
             Annuler
-        </a>
+        </a></div>
 
     </form>
 

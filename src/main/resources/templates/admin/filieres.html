@@ -8,28 +8,28 @@
     <script th:src="@{/confirm.js}" defer></script>
 </head>
 <body>
-<header th:replace="~{fragments :: navbar}"></header>
+<header th:replace="~{fragments :: navbar('filieres')}"></header>
 <div class="container">
-    <h1>Gestion des filières</h1>
-    <form method="post" th:action="@{/admin/filieres}">
+    <div class="entete"><h1>Filières</h1>
+    <form method="post" class="ligne" th:action="@{/admin/filieres}">
         <input type="hidden" name="_csrf" th:value="${csrf}">
-        <input type="text" name="nom" maxlength="80" placeholder="Nouvelle filière" required>
+        <input type="text" name="nom" maxlength="80" placeholder="Nouvelle filière" aria-label="Nouvelle filière" required>
         <button type="submit">Ajouter</button>
-    </form>
+    </form></div>
     <table>
         <tr><th>Filière</th><th>Actions</th></tr>
         <tr th:each="f : ${filieres}">
             <td>
                 <form method="post" th:action="@{/admin/filieres/{id}/modifier(id=${f.id})}">
                     <input type="hidden" name="_csrf" th:value="${csrf}">
-                    <input type="text" name="nom" th:value="${f.nom}" maxlength="80" required>
+                    <input type="text" name="nom" th:value="${f.nom}" aria-label="Nom de la filière" maxlength="80" required>
                     <button type="submit">Renommer</button>
                 </form>
             </td>
             <td>
                 <form method="post" th:action="@{/admin/filieres/{id}/supprimer(id=${f.id})}">
                     <input type="hidden" name="_csrf" th:value="${csrf}">
-                    <button type="submit" data-confirm="Supprimer cette filière ?">Supprimer</button>
+                    <button type="submit" class="btn delete" data-confirm="Supprimer cette filière ?">Supprimer</button>
                 </form>
             </td>
         </tr>

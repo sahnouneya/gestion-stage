@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Accès refusé</title>
+    <link rel="stylesheet" th:href="@{/web.css}">
+</head>
+<body>
+<header th:replace="~{fragments :: navbar('403')}"></header>
+<div class="container">
+    <h1>Accès refusé</h1>
+    <p>Votre compte n’a pas accès à cette page, ou votre session a changé depuis son ouverture
+        (par exemple après une connexion dans un autre onglet).</p>
+    <p><a th:href="@{/}">Retour à l’accueil</a> ou <a th:href="@{/connexion}">changer de compte</a></p>
+</div>
+<footer th:replace="~{fragments :: pied}"></footer>
+</body>
+</html>

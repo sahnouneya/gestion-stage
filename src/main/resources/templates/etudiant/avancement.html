@@ -10,20 +10,19 @@
 </head>
 
 <body>
-<header th:replace="~{fragments :: navbar}"></header>
+<header th:replace="~{fragments :: navbar('avancement')}"></header>
 
 <div class="container">
 
     <h2>Avancement de mon stage</h2>
 
     <div class="info">
-        <strong>Sujet du stage :</strong>
-        <span th:text="${stage.sujet}"></span>
+        <p><strong>Sujet du stage :</strong> <span th:text="${stage.sujet}"></span></p>
     </div>
 
     <h3>Déclarer un nouvel avancement</h3>
 
-    <form th:action="@{/etudiant/avancement}"
+    <form class="fiche" th:action="@{/etudiant/avancement}"
           method="post">
 <input type="hidden" name="_csrf" th:value="${csrf}">
 
@@ -31,9 +30,7 @@
                name="etudiantId"
                th:value="${etudiantId}">
 
-        <div class="form-group">
-            <label>Étape concernée</label>
-
+        <label>Étape concernée
             <select name="etapeId">
                 <option value="">Aucune étape précise</option>
 
@@ -41,29 +38,23 @@
                         th:value="${etape.id}"
                         th:text="${etape.titre}">
                 </option>
-            </select>
-        </div>
+            </select></label>
 
-        <div class="form-group">
-            <label>Description du travail effectué</label>
-
+        <label class="large">Description du travail effectué
             <textarea name="description"
                       placeholder="Décrivez le travail réalisé..."
-                      required></textarea>
-        </div>
-        <div>
-            <label>Pourcentage d'avancement (%)</label>
+                      required></textarea></label>
+        <label>Pourcentage d'avancement (%)
             <input type="number"
                    name="pourcentage"
                    min="0"
                    max="100"
                    required
-                   placeholder="Exemple : 50">
-        </div>
+                   placeholder="Exemple : 50"></label>
 
-        <button type="submit">
+        <div class="boutons"><button type="submit">
             Déclarer l'avancement
-        </button>
+        </button></div>
 
     </form>
 
@@ -85,7 +76,7 @@
             <td th:text="${#temporals.format(avancement.dateDeclaration, 'dd/MM/yyyy HH:mm')}"></td>
             <td th:text="${avancement.description}"></td>
             <td th:text="${avancement.etape != null ? avancement.etape.titre : 'Non précisée'}"></td>
-            <td th:text="${avancement.pourcentage} + ' %'"></td>
+            <td th:text="${avancement.pourcentage + ' %'}"></td>
         </tr>
 
         <tr th:if="${#lists.isEmpty(avancements)}">
@@ -97,9 +88,6 @@
         </tbody>
     </table>
 
-    <a th:href="@{/etudiant/dashboard}" class="back">
-        Retour au tableau de bord
-    </a>
 
 </div>
 

@@ -9,7 +9,7 @@
 </head>
 
 <body>
-<header th:replace="~{fragments :: navbar}"></header>
+<header th:replace="~{fragments :: navbar('etapes')}"></header>
 
 <div class="container">
 
@@ -35,7 +35,7 @@
         <td th:text="${etape.titre}"></td>
         <td th:text="${etape.description}"></td>
         <td th:text="${etape.dateLimite == null ? '' : #temporals.format(etape.dateLimite, 'dd/MM/yyyy')}"></td>
-        <td th:text="${etape.statut.libelle}"></td>
+        <td><span class="statut" th:classappend="${etape.statut.name()}" th:text="${etape.statut.libelle}"></span></td>
         <td th:text="${etape.commentaireValidation}"></td>
 
         <td>

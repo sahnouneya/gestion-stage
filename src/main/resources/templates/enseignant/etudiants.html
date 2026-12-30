@@ -9,7 +9,7 @@
 </head>
 
 <body>
-<header th:replace="~{fragments :: navbar}"></header>
+<header th:replace="~{fragments :: navbar('etudiants')}"></header>
 
 <div class="container">
 
@@ -40,8 +40,7 @@
             <td th:text="${stage.etudiant.telephone}"></td>
             <td th:text="${stage.sujet}"></td>
             <td>
-                <span class="badge"
-                      th:text="${stage.statut.libelle}">
+                <span class="statut" th:classappend="${stage.statut.name()}" th:text="${stage.statut.libelle}">
                 </span>
             </td>
         </tr>

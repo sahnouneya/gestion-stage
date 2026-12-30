@@ -9,51 +9,47 @@
 </head>
 
 <body>
-<header th:replace="~{fragments :: navbar}"></header>
+<header th:replace="~{fragments :: navbar('reunions')}"></header>
 
 <div class="container">
 
     <h1>Planifier une réunion</h1>
 
-    <form method="post" th:action="@{/enseignant/reunions/ajouter}">
+    <form class="fiche" method="post" th:action="@{/enseignant/reunions/ajouter}">
 <input type="hidden" name="_csrf" th:value="${csrf}">
 
         <input type="hidden"
                name="enseignantId"
                th:value="${enseignantId}">
 
-        <label>Stage concerné</label>
-
-        <select name="stageId" required>
+        <label>Stage concerné
+            <select name="stageId" required>
             <option value="">-- Choisir un stage --</option>
 
             <option th:each="stage : ${stages}"
                     th:value="${stage.id}"
                     th:text="${stage.sujet}">
             </option>
-        </select>
+        </select></label>
 
-        <label>Date et heure</label>
-
-        <input type="datetime-local"
+        <label>Date et heure
+            <input type="datetime-local"
                name="dateReunion"
-               required>
+               required></label>
 
-        <label>Lieu ou lien de visioconférence</label>
-
-        <input type="text"
+        <label>Lieu ou lien de visioconférence
+            <input type="text"
                name="lieu"
                maxlength="200"
-               placeholder="Ex : Salle 2 ou lien Teams">
+               placeholder="Ex : Salle 2 ou lien Teams"></label>
 
-        <label>Ordre du jour</label>
-
-        <textarea name="ordreDuJour"
+        <label class="large">Ordre du jour
+            <textarea name="ordreDuJour"
                   rows="4"
                   maxlength="1000"
-                  placeholder="Sujets à discuter..."></textarea>
+                  placeholder="Sujets à discuter..."></textarea></label>
 
-        <button type="submit">Planifier la réunion</button>
+        <div class="boutons"><button type="submit">Planifier la réunion</button></div>
 
     </form>
 

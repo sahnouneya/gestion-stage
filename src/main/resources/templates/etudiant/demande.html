@@ -7,29 +7,30 @@
     <link rel="stylesheet" th:href="@{/web.css}">
 </head>
 <body>
-<header th:replace="~{fragments :: navbar}"></header>
+<header th:replace="~{fragments :: navbar('demande')}"></header>
 <div class="container">
     <h1>Ma demande de stage</h1>
     <p th:if="${aUnStage}">Votre stage est enregistré. <a th:href="@{/etudiant/stage}">Voir mon stage</a></p>
-    <form class="card" th:unless="${aUnStage}" method="post" th:action="@{/etudiant/demande}">
+    <form class="fiche" th:unless="${aUnStage}" method="post" th:action="@{/etudiant/demande}">
         <input type="hidden" name="_csrf" th:value="${csrf}">
-        <label>Organisme <select name="entrepriseId" required><option value="">Choisir…</option>
+        <label>Organisme <select name="entrepriseId" required><option value="">Choisir</option>
             <option th:each="e : ${entreprises}" th:value="${e.id}" th:text="${e.raisonSociale}"></option></select></label>
-        <label>Sujet <input type="text" name="sujet" maxlength="200" required></label>
-        <label>Description <textarea name="description" maxlength="2000"></textarea></label>
+        <label class="large">Sujet <input type="text" name="sujet" maxlength="200" required></label>
+        <label class="large">Description <textarea name="description" maxlength="2000"></textarea></label>
         <label>Début <input type="date" name="dateDebut" required></label>
         <label>Fin <input type="date" name="dateFin" required></label>
         <label>Tuteur <input type="text" name="tuteurEntreprise" maxlength="120"></label>
         <label>Encadrant souhaité <select name="enseignantId"><option value="">Sans préférence</option>
             <option th:each="p : ${enseignants}" th:value="${p.id}" th:text="${p.nomComplet}"></option></select></label>
-        <button type="submit">Envoyer la demande</button>
+        <div class="boutons"><button type="submit">Envoyer la demande</button></div>
     </form>
     <table>
         <tr><th>Sujet</th><th>Organisme</th><th>Période</th><th>Statut</th><th>Motif</th></tr>
         <tr th:each="d : ${demandes}">
             <td th:text="${d.sujet}"></td><td th:text="${d.entreprise.raisonSociale}"></td>
-            <td th:text="${#temporals.format(d.dateDebut, 'dd/MM/yyyy') + ' au ' + #temporals.format(d.dateFin, 'dd/MM/yyyy')}"></td><td th:text="${d.statut.name() == 'EN_ATTENTE' ? 'En attente' : (d.statut.name() == 'APPROUVEE' ? 'Approuvée' : 'Refusée')}"></td><td th:text="${d.motifRefus}"></td>
+            <td th:text="${#temporals.format(d.dateDebut, 'dd/MM/yyyy') + ' au ' + #temporals.format(d.dateFin, 'dd/MM/yyyy')}"></td><td><span class="statut" th:classappend="${d.statut.name()}" th:text="${d.statut.name() == 'EN_ATTENTE' ? 'En attente' : (d.statut.name() == 'APPROUVEE' ? 'Approuvée' : 'Refusée')}"></span></td><td th:text="${d.motifRefus}"></td>
         </tr>
+        <tr th:if="${#lists.isEmpty(demandes)}"><td colspan="5">Vous n'avez envoyé aucune demande.</td></tr>
     </table>
 </div>
 <footer th:replace="~{fragments :: pied}"></footer>

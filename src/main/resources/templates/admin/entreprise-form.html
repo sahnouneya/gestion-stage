@@ -11,40 +11,40 @@
 </head>
 
 <body>
-<header th:replace="~{fragments :: navbar}"></header>
+<header th:replace="~{fragments :: navbar('entreprises')}"></header>
 <div class="container">
 
-<h1>Formulaire entreprise</h1>
+<h1 th:text="${entreprise.id == null} ? 'Ajouter une entreprise' : 'Modifier une entreprise'"></h1>
 
-<form th:action="${formAction}"
+<form class="fiche" th:action="${formAction}"
       th:object="${entreprise}"
       method="post">
 <input type="hidden" name="_csrf" th:value="${csrf}">
 
-    <label>Raison sociale :</label>
-    <input type="text" th:field="*{raisonSociale}" required>
+    <label>Raison sociale
+            <input type="text" th:field="*{raisonSociale}" required></label>
 
-    <label>Secteur d'activité :</label>
-    <input type="text" th:field="*{secteurActivite}">
+    <label>Secteur d'activité
+            <input type="text" th:field="*{secteurActivite}"></label>
 
-    <label>Adresse :</label>
-    <input type="text" th:field="*{adresse}">
+    <label>Adresse
+            <input type="text" th:field="*{adresse}"></label>
 
-    <label>Ville :</label>
-    <input type="text" th:field="*{ville}">
+    <label>Ville
+            <input type="text" th:field="*{ville}"></label>
 
-    <label>Email :</label>
-    <input type="email" th:field="*{email}">
+    <label>Email
+            <input type="email" th:field="*{email}"></label>
 
-    <label>Téléphone :</label>
-    <input type="text" th:field="*{telephone}">
+    <label>Téléphone
+            <input type="text" th:field="*{telephone}"></label>
 
-    <label>Site web :</label>
-    <input type="text" th:field="*{siteWeb}">
+    <label>Site web
+            <input type="text" th:field="*{siteWeb}"></label>
 
-    <button type="submit">Enregistrer</button>
+    <div class="boutons"><button type="submit">Enregistrer</button>
 
-    <a th:href="@{/admin/entreprises}">Annuler</a>
+    <a class="btn back" th:href="@{/admin/entreprises}">Annuler</a></div>
 
 </form>
 

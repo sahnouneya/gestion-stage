@@ -10,19 +10,17 @@
 </head>
 
 <body>
-<header th:replace="~{fragments :: navbar}"></header>
+<header th:replace="~{fragments :: navbar('stages')}"></header>
 
 <div class="container">
 
-    <h1>Liste des stages</h1>
-
-    <p>Consulter les stages enregistrés dans la plateforme.</p>
+    <h1>Stages</h1>
+    <p><span th:text="${#lists.size(stages)}">0</span> stage(s)</p>
 
     <form class="filter" method="get" action="/admin/stages">
 
-        <label>Filtrer par statut :</label>
-
-        <select name="statut">
+        <label>Filtrer par statut
+            <select name="statut">
             <option value="">Tous les statuts</option>
 
             <option th:each="s : ${statuts}"
@@ -30,18 +28,13 @@
                     th:text="${s.libelle}"
                     th:selected="${s == statutSelectionne}">
             </option>
-        </select>
+        </select></label>
 
         <button type="submit">Filtrer</button>
 
         <a href="/admin/stages">Réinitialiser</a>
 
     </form>
-
-    <p>
-        Nombre de stages :
-        <strong th:text="${#lists.size(stages)}">0</strong>
-    </p>
 
     <table>
         <thead>
@@ -76,7 +69,7 @@
 
             <td th:text="${#temporals.format(stage.dateFin, 'dd/MM/yyyy')}"></td>
 
-            <td th:text="${stage.statut.libelle}"></td>
+            <td><span class="statut" th:classappend="${stage.statut.name()}" th:text="${stage.statut.libelle}"></span></td>
         </tr>
 
         <tr th:if="${#lists.isEmpty(stages)}">
@@ -88,7 +81,6 @@
         </tbody>
     </table>
 
-    <a href="/admin/dashboard">Retour au tableau de bord</a>
 
 </div>
 

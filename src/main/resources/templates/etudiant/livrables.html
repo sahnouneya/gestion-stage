@@ -9,7 +9,7 @@
     <script th:src="@{/confirm.js}" defer></script>
 </head>
 <body>
-<header th:replace="~{fragments :: navbar}"></header>
+<header th:replace="~{fragments :: navbar('livrables')}"></header>
 
 <div class="container">
 
@@ -20,7 +20,7 @@
         <strong th:text="${stage.sujet}"></strong>
     </p>
 
-    <form th:action="@{/etudiant/livrables}"
+    <form class="fiche" th:action="@{/etudiant/livrables}"
           method="post">
 <input type="hidden" name="_csrf" th:value="${csrf}">
 
@@ -28,42 +28,42 @@
                name="etudiantId"
                th:value="${etudiantId}">
 
-        <label>Titre du livrable</label>
-        <input type="text"
+        <label>Titre du livrable
+            <input type="text"
                name="titre"
                maxlength="150"
-               required>
+               required></label>
 
-        <label>Description</label>
-        <textarea name="description"
+        <label class="large">Description
+            <textarea name="description"
                   maxlength="1000"
-                  rows="3"></textarea>
+                  rows="3"></textarea></label>
 
-        <label>Type de livrable</label>
-        <select name="type" required>
+        <label>Type de livrable
+            <select name="type" required>
             <option th:each="type : ${typesLivrables}"
                     th:value="${type}"
                     th:text="${type.libelle}">
             </option>
-        </select>
+        </select></label>
 
-        <label>Lien du livrable (Google Drive, GitHub...)</label>
-        <input type="url"
+        <label>Lien du livrable (Google Drive, GitHub...)
+            <input type="url"
                name="lien"
                maxlength="500"
                placeholder="https://..."
-               required>
+               required></label>
 
-        <label>Étape concernée (facultatif)</label>
-        <select name="etapeId">
+        <label>Étape concernée (facultatif)
+            <select name="etapeId">
             <option value="">Aucune étape précise</option>
             <option th:each="etape : ${stage.etapes}"
                     th:value="${etape.id}"
                     th:text="${etape.titre}">
             </option>
-        </select>
+        </select></label>
 
-        <button type="submit">Déposer le livrable</button>
+        <div class="boutons"><button type="submit">Déposer le livrable</button></div>
     </form>
 
     <hr>
