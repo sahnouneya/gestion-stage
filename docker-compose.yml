@@ -41,5 +41,15 @@ services:
     ports:
       - "8080:8080"
 
+  frontend:
+    build: ./frontend
+    image: gestion-stages-front:latest
+    container_name: gestion-stages-front
+    restart: unless-stopped
+    depends_on:
+      - app
+    ports:
+      - "4200:80"
+
 volumes:
   mysql-data:
